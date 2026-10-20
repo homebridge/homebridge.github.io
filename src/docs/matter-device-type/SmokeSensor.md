@@ -9,3 +9,5 @@ await api.matter.updateAccessoryState(uuid, api.matter.clusterNames.SmokeCoAlarm
 ```
 
 The alarm states are on `api.matter.types.SmokeCoAlarm`. `expressedState` reports what the unit is currently signalling overall, and `batteryAlert` covers the low-battery warning that these devices are required to give.
+
+**Declare a `powerSource` as well**, as the example does. The Matter smoke alarm device type requires a power source, and from Homebridge v2.5.0 an alarm without one logs a device type warning when it registers. A battery-powered alarm also needs it for its battery level to show in the Home app.
