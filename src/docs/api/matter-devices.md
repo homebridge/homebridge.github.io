@@ -85,3 +85,26 @@ Full examples: [HVAC Devices](https://github.com/homebridge-plugins/homebridge-m
 `RoboticVacuumCleaner` is the most involved device type, and the only one that is [published on its own Matter server](api/matter-platform-methods#accessories-that-get-their-own-bridge) rather than inside the bridge — users pair it separately, with its own QR code from the Homebridge log.
 
 It combines run-mode, clean-mode and operational-state clusters, and normally a `PowerSource` cluster for the battery. Rather than repeating the full cluster tables here, work from the complete example: [Robotic Vacuum Cleaner](https://github.com/homebridge-plugins/homebridge-matter/wiki/Section-12-Robotic) in the homebridge-matter wiki.
+
+## Identify
+
+Most device types can be asked to identify themselves — "show me which light this is". The request arrives as the `identify.identify` handler, with `identifyTime` in seconds. It is the Matter version of HAP's `identify` event.
+
+From Homebridge v2.5.1, lights and plugs can also get `identify.triggerEffect`, for an identify effect. Its request carries `effectIdentifier` — `0` blink, `1` breathe, `2` okay, `11` channel change, `254` finish the effect, `255` stop it — and `effectVariant`:
+
+```js
+const handlers = {
+  identify: {
+    identify: async ({ identifyTime }) => {
+      await myLightApi.flash(identifyTime)
+    },
+    triggerEffect: async ({ effectIdentifier }) => {
+      if (effectIdentifier === 0) {
+        await myLightApi.blink()
+      }
+    },
+  },
+}
+```
+
+The controller has already been answered when `triggerEffect` runs, so it cannot refuse the effect. An error it throws is only logged.
