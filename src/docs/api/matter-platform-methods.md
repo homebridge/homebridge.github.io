@@ -61,6 +61,20 @@ That automatic update only applies to handlers whose command targets an attribut
 
 If the handler throws, the command is reported as failed to the controller. To return a specific Matter status code instead of a generic failure, throw one of the errors on `api.matter.status` — see [Errors](api/matter-errors).
 
+From Homebridge v2.5.1:
+
+- **Every handler gets a second argument**, `{ uuid, partId }`. `uuid` is the accessory's `UUID`. `partId` is the `id` of the [part](api/matter-platform-methods#composed-accessories) the command arrived on, and is `undefined` for the accessory itself. One handler can then serve several parts:
+
+  ```js
+  async function turnOn(args, { partId }) {
+    await myPowerStripApi.turnOn(partId)
+  }
+  ```
+
+- **Some handlers can answer with a status of their own** — a mode change, a vacuum's `pause` / `resume` / `goHome`, room selection, media playback and key presses. Return the answer to say why the device cannot do it right now. Returning nothing means the command worked. See [Errors](api/matter-errors#answering-with-a-status).
+- **Every handler is optional.** A command with no handler changes the state in Matter, and your plugin is not called — like a HAP characteristic with no `onSet`. The exception is a door lock's `lockDoor` and `unlockDoor`, and a valve's `open` and `close`: with no handler these fail, and the state stays as it was. Where another of your handlers can do the job, that one is called instead: a level `move` or `step` command with no handler of its own reaches `moveToLevel` with the target level, and a blind's open or close reaches `goToLiftPercentage` / `goToTiltPercentage`. A key press with no `sendKey` handler is answered as an unsupported key.
+- **An accessory the bridge refuses is logged and skipped**, such as one whose `UUID` is already registered. The other accessories in the call are still registered and the promise still resolves, as it already did for an accessory that fails the checks (`UUID`, `displayName`, `deviceType`, `manufacturer`, `model` and `serialNumber` are all required). The promise only rejects when nothing can be registered at all: when it is called before `didFinishLaunching`, or when the bridge's Matter server did not start or has stopped.
+
 ### API.matter.deviceTypes
 
 The device types Homebridge supports, by friendly name — `OnOffLight`, `DimmableLight`, `ColorTemperatureLight`, `Thermostat`, `ContactSensor`, `WaterValve` and more. One of these goes in an accessory's `deviceType`.
@@ -103,6 +117,15 @@ class ExamplePlatform {
 
 Without it, cached accessories are restored but your plugin has no record of them, and it will try to register duplicates.
 
+The object you are given is a **copy of the cached data**, not a live accessory:
+
+- Its `deviceType` is only the cached name, not a real device type, and its `parts` have no handlers.
+- Read `UUID`, `displayName`, `context` and the device information from it, then build a new accessory object to register. Do not pass this object to `registerPlatformAccessories()`.
+- It is fine to pass it to `unregisterPlatformAccessories()`, and from Homebridge v2.5.1 to `updatePlatformAccessories()`.
+- It is not called for an accessory that [gets its own bridge](api/matter-platform-methods#accessories-that-get-their-own-bridge), such as a robot vacuum, unless your platform opts in. From Homebridge v2.5.1, set `restoreExternalMatterAccessories: true` on your platform to get those too. Their device type is rebuilt, but handlers are not stored, so give them your live handlers, on that object or by registering a new one. Unregister any you no longer manage, or they stay online with no handlers.
+
+Changing the object later does nothing either. Homebridge keeps its own copy of every Matter accessory, so send state with `updateAccessoryState()`, and a new name or `context` with `updatePlatformAccessories()`.
+
 ### Storing your own data
 
 An accessory has a `context` object, persisted across restarts, for anything your plugin needs to remember about it — an upstream device id, a last-seen timestamp, whatever. It is the Matter equivalent of `PlatformAccessory.context`, and it comes back to you in `configureMatterAccessory()`.
@@ -116,22 +139,11 @@ const accessory = {
 }
 ```
 
-### Answering reads yourself
+### There is no read handler
 
-By default a controller reading an attribute gets the last value you set, which is what you want almost all of the time. If a device needs to be asked at the moment of the read, supply a `getState` callback on the accessory:
+Unlike HAP's `onGet`, Homebridge's Matter API has no hook for a controller reading an attribute. The controller is answered from the state the bridge holds, so push every change from the device with [`updateAccessoryState()`](api/matter-state#apimatterupdateaccessorystate).
 
-```js
-const accessory = {
-  // ...
-  getState: async (cluster, attribute) => {
-    if (cluster === 'onOff' && attribute === 'onOff') {
-      return await myDeviceApi.isOn()
-    }
-  },
-}
-```
-
-Keep it quick — a controller is waiting on it. For anything slow, push updates with `updateAccessoryState()` instead and let the cached value answer reads.
+The `getState` callback on `MatterAccessory` has never been called, and is deprecated. Remove it from your accessories.
 
 ### Accessories that get their own bridge
 
@@ -164,13 +176,19 @@ A part's `id` is what you pass as the optional last argument to `updateAccessory
 
 > API.matter.unregisterPlatformAccessories(pluginIdentifier: string, platformName: string, accessories: MatterAccessory[]): Promise&lt;void&gt;
 
-Remove accessories that no longer exist. Only the `uuid` of each accessory is required.
+Remove accessories that no longer exist. Pass the objects you were given in `configureMatterAccessory()`. From Homebridge v2.5.1, an object with only its `UUID` is enough. An accessory that is not registered is ignored without an error.
 
 ```js
 await api.matter.unregisterPlatformAccessories('homebridge-example', 'ExamplePlatform', [
-  { uuid }
+  { UUID: uuid },
 ])
 ```
+
+**Only unregister an accessory that is gone for good.** Unregistering erases what the bridge stored for it. From Homebridge v2.5.1, that includes its Matter identity. If you register the same `UUID` again later, a controller sees a brand new device, and it may lose its room, name and automations.
+
+- To change the name or device information of an accessory that stays, use [`updatePlatformAccessories()`](api/matter-platform-methods#apimatterupdateplatformaccessories).
+- To change its structure (device type, parts, clusters), register it with the new structure at the next start, **without** unregistering it. Homebridge rebuilds it and keeps its identity. While Homebridge is running, registering the same `UUID` a second time is refused.
+- For an accessory that [gets its own bridge](api/matter-platform-methods#accessories-that-get-their-own-bridge), such as a robot vacuum, unregistering also stops its Matter server and **deletes its pairing**. Registering it again later makes a new device that the user has to pair again.
 
 ### API.matter.updatePlatformAccessories
 
