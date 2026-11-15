@@ -56,4 +56,6 @@ On Homebridge v2.4.0 and earlier, that copy is only set up at the moment the bri
 
 Commands arrive as `thermostat.systemModeChange`, `thermostat.occupiedHeatingSetpointChange` and `thermostat.occupiedCoolingSetpointChange`. Each request carries both the new value and the old one.
 
+From Homebridge v2.5.1, a thermostat with the `Occupancy` feature also gets `thermostat.unoccupiedHeatingSetpointChange` and `thermostat.unoccupiedCoolingSetpointChange`, for the setpoints used while nobody is there. Each one only comes with its setpoint, so a heating-only thermostat gets only the heating one. Before that, a controller could change those setpoints without the plugin being told.
+
 `systemMode` values are on `api.matter.types.Thermostat.SystemMode` — `0` off, `1` auto, `3` cool, `4` heat.
