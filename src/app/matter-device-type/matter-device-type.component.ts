@@ -123,7 +123,7 @@ ${commands}
     this.exampleCode.set(`// Example ${deviceType.name} Matter plugin
 
 module.exports = (api) => {
-  api.registerPlatform('Example${deviceType.name}Plugin', Example${deviceType.name}Platform);
+  api.registerPlatform('Example${deviceType.name}Platform', Example${deviceType.name}Platform);
 };
 
 class Example${deviceType.name}Platform {

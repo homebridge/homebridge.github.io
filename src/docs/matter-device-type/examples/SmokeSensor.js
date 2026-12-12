@@ -4,7 +4,7 @@
 // smokeState for a smoke alarm, coState for a CO alarm, or both.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleSmokeAlarmPlugin', ExampleSmokeAlarmPlatform)
+  api.registerPlatform('ExampleSmokeAlarmPlatform', ExampleSmokeAlarmPlatform)
 }
 
 class ExampleSmokeAlarmPlatform {

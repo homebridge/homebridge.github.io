@@ -6,7 +6,7 @@
 // Temperatures are hundredths of a degree Celsius.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleAirConPlugin', ExampleAirConPlatform)
+  api.registerPlatform('ExampleAirConPlatform', ExampleAirConPlatform)
 }
 
 class ExampleAirConPlatform {

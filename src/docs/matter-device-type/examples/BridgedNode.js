@@ -5,7 +5,7 @@
 // in the Home app, expandable into a tile per socket.
 
 module.exports = (api) => {
-  api.registerPlatform('ExamplePowerStripPlugin', ExamplePowerStripPlatform)
+  api.registerPlatform('ExamplePowerStripPlatform', ExamplePowerStripPlatform)
 }
 
 class ExamplePowerStripPlatform {

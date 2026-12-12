@@ -5,7 +5,7 @@
 // Temperatures are hundredths of a degree Celsius.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleWaterHeaterPlugin', ExampleWaterHeaterPlatform)
+  api.registerPlatform('ExampleWaterHeaterPlatform', ExampleWaterHeaterPlatform)
 }
 
 class ExampleWaterHeaterPlatform {

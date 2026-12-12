@@ -4,7 +4,7 @@
 // 10000 is fully CLOSED. Convert deliberately in both directions.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleBlindPlugin', ExampleBlindPlatform)
+  api.registerPlatform('ExampleBlindPlatform', ExampleBlindPlatform)
 }
 
 class ExampleBlindPlatform {
