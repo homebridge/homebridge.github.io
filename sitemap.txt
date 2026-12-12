@@ -67,6 +67,7 @@ https://developers.homebridge.io/#/service/LightSensor
 https://developers.homebridge.io/#/service/Lightbulb
 https://developers.homebridge.io/#/service/LockManagement
 https://developers.homebridge.io/#/service/LockMechanism
+https://developers.homebridge.io/#/service/ManufacturerFirmwareUpdate
 https://developers.homebridge.io/#/service/Microphone
 https://developers.homebridge.io/#/service/MotionSensor
 https://developers.homebridge.io/#/service/NFCAccess
@@ -164,12 +165,14 @@ https://developers.homebridge.io/#/characteristic/DataStreamHAPTransportInterrup
 https://developers.homebridge.io/#/characteristic/DiagonalFieldOfView
 https://developers.homebridge.io/#/characteristic/DigitalZoom
 https://developers.homebridge.io/#/characteristic/DisplayOrder
+https://developers.homebridge.io/#/characteristic/ErrorStatus
 https://developers.homebridge.io/#/characteristic/EventRetransmissionMaximum
 https://developers.homebridge.io/#/characteristic/EventSnapshotsActive
 https://developers.homebridge.io/#/characteristic/EventTransmissionCounters
 https://developers.homebridge.io/#/characteristic/FilterChangeIndication
 https://developers.homebridge.io/#/characteristic/FilterLifeLevel
 https://developers.homebridge.io/#/characteristic/FirmwareRevision
+https://developers.homebridge.io/#/characteristic/FirmwareUpdateEnabled
 https://developers.homebridge.io/#/characteristic/FirmwareUpdateProtocolList
 https://developers.homebridge.io/#/characteristic/FirmwareUpdateReadiness
 https://developers.homebridge.io/#/characteristic/FirmwareUpdateStatus
@@ -270,6 +273,7 @@ https://developers.homebridge.io/#/characteristic/SelectedSleepConfiguration
 https://developers.homebridge.io/#/characteristic/SerialNumber
 https://developers.homebridge.io/#/characteristic/ServiceLabelIndex
 https://developers.homebridge.io/#/characteristic/ServiceLabelNamespace
+https://developers.homebridge.io/#/characteristic/SessionTransportEndpointList
 https://developers.homebridge.io/#/characteristic/SetDuration
 https://developers.homebridge.io/#/characteristic/SetupDataStreamTransport
 https://developers.homebridge.io/#/characteristic/SetupEndpoints
@@ -332,6 +336,8 @@ https://developers.homebridge.io/#/characteristic/TargetVerticalTiltAngle
 https://developers.homebridge.io/#/characteristic/TargetVisibilityState
 https://developers.homebridge.io/#/characteristic/TemperatureDisplayUnits
 https://developers.homebridge.io/#/characteristic/ThirdPartyCameraActive
+https://developers.homebridge.io/#/characteristic/ThirdPartyCameraInUse
+https://developers.homebridge.io/#/characteristic/ThirdPartyEcosystemEnabled
 https://developers.homebridge.io/#/characteristic/ThreadControlPoint
 https://developers.homebridge.io/#/characteristic/ThreadNodeCapabilities
 https://developers.homebridge.io/#/characteristic/ThreadOpenThreadVersion

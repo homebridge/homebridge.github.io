@@ -1264,6 +1264,19 @@
         "constValues": []
     },
     {
+        "name": "ErrorStatus",
+        "displayName": "Error Status",
+        "UUID": "00000330-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "EventRetransmissionMaximum",
         "displayName": "Event Retransmission Maximum",
         "UUID": "0000023D-0000-1000-8000-0026BB765291",
@@ -1369,6 +1382,20 @@
             "format": "string",
             "perms": [
                 "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "FirmwareUpdateEnabled",
+        "displayName": "Firmware Update Enabled",
+        "UUID": "00000318-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "bool",
+            "perms": [
+                "ev",
+                "pr",
+                "pw"
             ]
         },
         "constValues": []
@@ -1569,7 +1596,7 @@
         "displayName": "Image Rotation",
         "UUID": "0000011E-0000-1000-8000-0026BB765291",
         "props": {
-            "format": "int",
+            "format": "float",
             "perms": [
                 "ev",
                 "pr",
@@ -1577,8 +1604,8 @@
             ],
             "unit": "arcdegrees",
             "minValue": 0,
-            "maxValue": 360,
-            "minStep": 1
+            "maxValue": 270,
+            "minStep": 90
         },
         "constValues": []
     },
@@ -2082,7 +2109,9 @@
             "format": "uint8",
             "perms": [
                 "ev",
-                "pr"
+                "pr",
+                "pw",
+                "tw"
             ],
             "minValue": 0,
             "maxValue": 1,
@@ -3441,6 +3470,18 @@
         ]
     },
     {
+        "name": "SessionTransportEndpointList",
+        "displayName": "Session Transport Endpoint List",
+        "UUID": "00000279-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pw"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "SetDuration",
         "displayName": "Set Duration",
         "UUID": "000000D3-0000-1000-8000-0026BB765291",
@@ -4616,6 +4657,38 @@
                 "value": 1
             }
         ]
+    },
+    {
+        "name": "ThirdPartyCameraInUse",
+        "displayName": "Third Party Camera In Use",
+        "UUID": "00000277-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "uint8",
+            "perms": [
+                "ev",
+                "pr"
+            ],
+            "minValue": 0,
+            "maxValue": 1,
+            "minStep": 1
+        },
+        "constValues": []
+    },
+    {
+        "name": "ThirdPartyEcosystemEnabled",
+        "displayName": "Third Party Ecosystem Enabled",
+        "UUID": "00000276-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "uint8",
+            "perms": [
+                "ev",
+                "pr"
+            ],
+            "minValue": 0,
+            "maxValue": 1,
+            "minStep": 1
+        },
+        "constValues": []
     },
     {
         "name": "ThreadControlPoint",
