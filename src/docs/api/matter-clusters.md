@@ -18,9 +18,11 @@ For the attributes and commands each cluster carries, see the device type that u
 | `api.matter.clusterNames.BasicInformation` | `basicInformation` | — |
 | `api.matter.clusterNames.BooleanState` | `booleanState` | `ContactSensor`, `LeakSensor` |
 | `api.matter.clusterNames.BridgedDeviceBasicInformation` | `bridgedDeviceBasicInformation` | `BridgedNode` |
+| `api.matter.clusterNames.CarbonDioxideConcentrationMeasurement` | `carbonDioxideConcentrationMeasurement` | — |
 | `api.matter.clusterNames.CarbonMonoxideConcentrationMeasurement` | `carbonMonoxideConcentrationMeasurement` | — |
 | `api.matter.clusterNames.ClosureControl` | `closureControl` | `Closure` |
 | `api.matter.clusterNames.ColorControl` | `colorControl` | `ColorTemperatureLight`, `ExtendedColorLight` |
+| `api.matter.clusterNames.Descriptor` | `descriptor` | — |
 | `api.matter.clusterNames.DeviceEnergyManagement` | `deviceEnergyManagement` | `DeviceEnergyManagement` |
 | `api.matter.clusterNames.DeviceEnergyManagementMode` | `deviceEnergyManagementMode` | — |
 | `api.matter.clusterNames.DoorLock` | `doorLock` | `DoorLock` |
@@ -29,6 +31,8 @@ For the attributes and commands each cluster carries, see the device type that u
 | `api.matter.clusterNames.EnergyEvse` | `energyEvse` | `EnergyEvse` |
 | `api.matter.clusterNames.EnergyEvseMode` | `energyEvseMode` | `EnergyEvse` |
 | `api.matter.clusterNames.FanControl` | `fanControl` | `Fan` |
+| `api.matter.clusterNames.FlowMeasurement` | `flowMeasurement` | — |
+| `api.matter.clusterNames.FormaldehydeConcentrationMeasurement` | `formaldehydeConcentrationMeasurement` | — |
 | `api.matter.clusterNames.Identify` | `identify` | — |
 | `api.matter.clusterNames.IlluminanceMeasurement` | `illuminanceMeasurement` | `LightSensor` |
 | `api.matter.clusterNames.KeypadInput` | `keypadInput` | `MediaPlayer` |
@@ -40,9 +44,13 @@ For the attributes and commands each cluster carries, see the device type that u
 | `api.matter.clusterNames.OnOff` | `onOff` | `ColorTemperatureLight`, `DimmableLight`, `DimmableOutlet`, `ExtendedColorLight`, `MediaPlayer`, `OnOffLight`, `OnOffOutlet`, `OnOffSwitch`, `Pump`, `RoomAirConditioner`, `Speaker` |
 | `api.matter.clusterNames.OzoneConcentrationMeasurement` | `ozoneConcentrationMeasurement` | — |
 | `api.matter.clusterNames.Pm10ConcentrationMeasurement` | `pm10ConcentrationMeasurement` | — |
+| `api.matter.clusterNames.Pm1ConcentrationMeasurement` | `pm1ConcentrationMeasurement` | — |
 | `api.matter.clusterNames.Pm25ConcentrationMeasurement` | `pm25ConcentrationMeasurement` | — |
 | `api.matter.clusterNames.PowerSource` | `powerSource` | — |
+| `api.matter.clusterNames.PowerTopology` | `powerTopology` | — |
+| `api.matter.clusterNames.PressureMeasurement` | `pressureMeasurement` | — |
 | `api.matter.clusterNames.PumpConfigurationAndControl` | `pumpConfigurationAndControl` | `Pump` |
+| `api.matter.clusterNames.RadonConcentrationMeasurement` | `radonConcentrationMeasurement` | — |
 | `api.matter.clusterNames.RelativeHumidityMeasurement` | `relativeHumidityMeasurement` | `HumiditySensor` |
 | `api.matter.clusterNames.RvcCleanMode` | `rvcCleanMode` | — |
 | `api.matter.clusterNames.RvcOperationalState` | `rvcOperationalState` | `RoboticVacuumCleaner` |
@@ -52,6 +60,7 @@ For the attributes and commands each cluster carries, see the device type that u
 | `api.matter.clusterNames.Switch` | `switch` | `GenericSwitch` |
 | `api.matter.clusterNames.TemperatureMeasurement` | `temperatureMeasurement` | `TemperatureSensor` |
 | `api.matter.clusterNames.Thermostat` | `thermostat` | `RoomAirConditioner`, `WaterHeater` |
+| `api.matter.clusterNames.TotalVolatileOrganicCompoundsConcentrationMeasurement` | `totalVolatileOrganicCompoundsConcentrationMeasurement` | — |
 | `api.matter.clusterNames.ValveConfigurationAndControl` | `valveConfigurationAndControl` | `WaterValve` |
 | `api.matter.clusterNames.WaterHeaterManagement` | `waterHeaterManagement` | `WaterHeater` |
 | `api.matter.clusterNames.WaterHeaterMode` | `waterHeaterMode` | `WaterHeater` |
