@@ -72,7 +72,7 @@ Full examples: [Closure Devices](https://github.com/homebridge-plugins/homebridg
 - **Declare only the setpoints the device really has.** Homebridge derives the thermostat's capabilities from them: a heating setpoint gives a heat-only thermostat, a cooling setpoint cool-only, both gives heating, cooling and auto mode. Declaring a cooling setpoint "just in case" makes the device claim a capability it does not have.
 - `localTemperature` is read-only. A plugin pushing readings from an external sensor writes `externalMeasuredIndoorTemperature` instead.
 
-Commands arrive as `systemModeChange`, `occupiedHeatingSetpointChange` and `occupiedCoolingSetpointChange` handlers, each with the new and old value. When declaring both setpoints, also set `minSetpointDeadBand` — the minimum gap between them, in tenths of °C. ⚠️ That gap is required between the setpoint **limits** too (`maxCoolSetpointLimit - maxHeatSetpointLimit` and the matching `min` pair), which is easy to miss: get it wrong and the accessory registers fine, then every setpoint change is rejected while the system mode still changes normally.
+Commands arrive as `systemModeChange`, `occupiedHeatingSetpointChange` and `occupiedCoolingSetpointChange` handlers, each with the new and old value. From Homebridge v2.5.1, a thermostat with the `Occupancy` feature also gets `unoccupiedHeatingSetpointChange` and `unoccupiedCoolingSetpointChange`. When declaring both setpoints, also set `minSetpointDeadBand` — the minimum gap between them, in tenths of °C. ⚠️ That gap is required between the setpoint **limits** too (`maxCoolSetpointLimit - maxHeatSetpointLimit` and the matching `min` pair), which is easy to miss: get it wrong and the accessory registers fine, then every setpoint change is rejected while the system mode still changes normally.
 
 From Homebridge v2.4.0, feature combinations the detection cannot infer — a thermostat with heating and cooling but **no auto mode**, say — can be composed directly with `api.matter.deviceRequirements`, and Homebridge uses those choices as given: see [Customising features on Thermostat](matter-device-type/Thermostat) and the [Customising Features guide](https://github.com/homebridge-plugins/homebridge-matter/wiki/Customising-Features) in the homebridge-matter wiki.
 
@@ -85,3 +85,26 @@ Full examples: [HVAC Devices](https://github.com/homebridge-plugins/homebridge-m
 `RoboticVacuumCleaner` is the most involved device type, and the only one that is [published on its own Matter server](api/matter-platform-methods#accessories-that-get-their-own-bridge) rather than inside the bridge — users pair it separately, with its own QR code from the Homebridge log.
 
 It combines run-mode, clean-mode and operational-state clusters, and normally a `PowerSource` cluster for the battery. Rather than repeating the full cluster tables here, work from the complete example: [Robotic Vacuum Cleaner](https://github.com/homebridge-plugins/homebridge-matter/wiki/Section-12-Robotic) in the homebridge-matter wiki.
+
+## Identify
+
+Most device types can be asked to identify themselves — "show me which light this is". The request arrives as the `identify.identify` handler, with `identifyTime` in seconds. It is the Matter version of HAP's `identify` event.
+
+From Homebridge v2.5.1, lights and plugs can also get `identify.triggerEffect`, for an identify effect. Its request carries `effectIdentifier` — `0` blink, `1` breathe, `2` okay, `11` channel change, `254` finish the effect, `255` stop it — and `effectVariant`:
+
+```js
+const handlers = {
+  identify: {
+    identify: async ({ identifyTime }) => {
+      await myLightApi.flash(identifyTime)
+    },
+    triggerEffect: async ({ effectIdentifier }) => {
+      if (effectIdentifier === 0) {
+        await myLightApi.blink()
+      }
+    },
+  },
+}
+```
+
+The controller has already been answered when `triggerEffect` runs, so it cannot refuse the effect. An error it throws is only logged.

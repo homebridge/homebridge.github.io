@@ -6,7 +6,7 @@
 // milliamps, milliwatts and milliwatt-hours.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleMeterPlugin', ExampleMeterPlatform)
+  api.registerPlatform('ExampleMeterPlatform', ExampleMeterPlatform)
 }
 
 class ExampleMeterPlatform {

@@ -1,12 +1,15 @@
 # Characteristic Warnings
 
-Homebridge prints a warning in the log when a plugin does something a HAP characteristic is unhappy about. Each one names the plugin and the characteristic, and each has a specific cause worth fixing — users are told to report these to the plugin, so they arrive as issues on your repository.
+Homebridge prints a warning in the log when a plugin does something a HAP characteristic is unhappy about. Each one names the plugin and the characteristic (from Homebridge v2.5.1, the accessory too), and each has a specific cause worth fixing — users are told to report these to the plugin, so they arrive as issues on your repository.
 
 Run Homebridge in debug mode (`-D`) to get the stack trace that goes with a warning; it is logged at debug level and points at the line in your plugin that caused it.
 
 ## This plugin slows down Homebridge
 
-A read or write handler took too long. HAP warns after **three seconds**, and gives up **six seconds after that**, marking the request as timed out.
+A read or write handler took too long. There are two messages for this, with the same cause and the same fix:
+
+- **This plugin slows down Homebridge.** Homebridge prints this when a handler has not answered after **three seconds**.
+- **This plugin did not answer in time, which slows down Homebridge.** HAP gives up **six seconds after that** and marks the request as timed out. Homebridge logs this one as an error. Before Homebridge v2.5.1, this message read the same as the first one.
 
 This matters beyond your own accessories: HomeKit batches requests, so one slow handler delays the response for everything else in the bridge.
 

@@ -1,7 +1,7 @@
 // Example WaterValve Matter plugin
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleValvePlugin', ExampleValvePlatform)
+  api.registerPlatform('ExampleValvePlatform', ExampleValvePlatform)
 }
 
 class ExampleValvePlatform {

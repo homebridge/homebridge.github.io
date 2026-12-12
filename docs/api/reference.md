@@ -16,7 +16,7 @@
 
 > API.version: number
 
-Returns the current Homebridge API version. Note that this is different from the Homebridge package version.
+**Deprecated.** This number has been `2.7` since Homebridge v1.3.0 (February 2021). It has not changed as the API grew, so it cannot tell you what the API supports. Use [versionGreaterOrEqual](api/reference#apiversiongreaterorequal) or [serverVersion](api/reference#apiserverversion) instead. The value is kept for plugins that still read it.
 
 ### API.serverVersion
 
@@ -36,6 +36,10 @@ if (api.versionGreaterOrEqual('2.0.0')) {
 }
 ```
 
+The version must be a full semantic version, such as `'2.5.0'`, `'v2.5.0'` or `'2.5.0-beta.1'`. Anything else — `'2'`, `'2.5'`, `undefined` — makes the method throw a `TypeError`.
+
+To test for one feature, pass the Homebridge version it arrived in, or check that the method or property itself exists.
+
 ### API.on
 
 > API.on(event: "didFinishLaunching", listener: () => void): API
@@ -44,7 +48,9 @@ When this event is fired it means Homebridge has restored all cached accessories
 
 > API.on(event: "shutdown", listener: () => void): API
 
-This event is fired when homebridge gets shutdown. This could be a regular shutdown or an unexpected crash. At this stage all Accessories are already unpublished and all PlatformAccessories are already saved to disk!
+This event is fired when homebridge gets shutdown. This could be a regular shutdown or an unexpected crash. At this stage all HAP accessories are already unpublished and all PlatformAccessories are already saved to disk.
+
+This is not so for Matter. The Matter servers are stopped, and the Matter accessory cache is saved, **after** this event. Matter accessories are still published while your listener runs.
 
 ### API.user.storagePath
 

@@ -4,7 +4,7 @@
 // button. Your plugin fires events when the physical button is pressed.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleButtonPlugin', ExampleButtonPlatform)
+  api.registerPlatform('ExampleButtonPlatform', ExampleButtonPlatform)
 }
 
 class ExampleButtonPlatform {

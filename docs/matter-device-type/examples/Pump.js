@@ -4,7 +4,7 @@
 // cluster switches it, and the pump's own cluster carries its reporting.
 
 module.exports = (api) => {
-  api.registerPlatform('ExamplePumpPlugin', ExamplePumpPlatform)
+  api.registerPlatform('ExamplePumpPlatform', ExamplePumpPlatform)
 }
 
 class ExamplePumpPlatform {

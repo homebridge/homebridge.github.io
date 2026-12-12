@@ -5,7 +5,7 @@
 // bridge. You still register it exactly like any other accessory.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleVacuumPlugin', ExampleVacuumPlatform)
+  api.registerPlatform('ExampleVacuumPlatform', ExampleVacuumPlatform)
 }
 
 class ExampleVacuumPlatform {

@@ -4,7 +4,7 @@
 // stateless button or remote, use GenericSwitch instead.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleSwitchPlugin', ExampleSwitchPlatform)
+  api.registerPlatform('ExampleSwitchPlatform', ExampleSwitchPlatform)
 }
 
 class ExampleSwitchPlatform {

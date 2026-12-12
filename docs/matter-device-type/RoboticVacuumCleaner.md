@@ -26,6 +26,14 @@ const handlers = {
 }
 ```
 
+From Homebridge v2.5.1, Homebridge refuses `pause`, `resume` and `goHome` in the states where Matter does not allow them, before your handler is called. The controller is told the command is not valid in this state (`errorStateId: 3`):
+
+- `pause` — when the vacuum is stopped, in error, charging or docked
+- `resume` — when it is stopped, in error or seeking its charger
+- `goHome` — when it is charging or docked
+
+So keep `operationalState` up to date. If it is wrong, a valid command can be refused. A handler can also refuse a command itself, by [returning a status](api/matter-errors#answering-with-a-status).
+
 #### Run modes, clean modes and rooms
 
 `RvcRunMode` is what the vacuum is doing — idle, cleaning, mapping. `RvcCleanMode` is how it cleans — vacuum, mop, or both. The clean mode and service area clusters are only added when your accessory declares them, so a vacuum with a single mode does not have to pretend otherwise.

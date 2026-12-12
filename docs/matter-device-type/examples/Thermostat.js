@@ -6,7 +6,7 @@
 // Celsius: 2000 means 20.00 degrees.
 
 module.exports = (api) => {
-  api.registerPlatform('ExampleThermostatPlugin', ExampleThermostatPlatform)
+  api.registerPlatform('ExampleThermostatPlatform', ExampleThermostatPlatform)
 }
 
 class ExampleThermostatPlatform {

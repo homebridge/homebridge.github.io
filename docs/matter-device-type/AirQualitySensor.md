@@ -4,7 +4,7 @@ A multi-sensor: an overall air quality rating, plus PM2.5, PM10, temperature and
 
 The readings are optional clusters, and **need Homebridge v2.5.1 or later**. From that version Homebridge adds each one you declare state for when the accessory registers. Before it, they were left off the device without an error, and every later update failed.
 
-`airQuality` is an enum from `0` to `6`:
+`airQuality` is an enum from `0` to `6`. From Homebridge v2.5.0 every level works. On earlier versions only `0` (Unknown), `1` (Good) and `4` (Poor) are accepted: the other four each need an optional feature on the air quality cluster, which those versions do not switch on, so setting one is refused.
 
 | Value | Meaning        |
 | ----- | -------------- |

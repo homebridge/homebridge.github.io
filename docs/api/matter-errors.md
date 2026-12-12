@@ -1,6 +1,6 @@
 # Errors (Matter)
 
-When a handler throws, the command fails. What the controller is told depends on what you throw.
+When a handler throws, the command fails. What the controller is told depends on what you throw. A few commands can also be [answered with a status](api/matter-errors#answering-with-a-status) instead of failing.
 
 A plain `Error` becomes a generic failure. Throwing one of the classes on `api.matter.status` instead sends the matching Matter status code, which lets the controller say something useful — and, for a few of them, decide whether retrying is worth it. This is the Matter counterpart to [HAP's HapStatusError](api/hap#apihaphapstatuserror).
 
@@ -55,4 +55,58 @@ try {
 
 `api.matter.status.isMatterProtocolError(err)` tells you whether an error is already one of these, which is useful when re-throwing from a shared helper.
 
+## Answering with a status
+
+_Requires Homebridge v2.5.1 or later._
+
+Some Matter commands have an answer of their own, with a status that says why the device cannot do what was asked. For these, a handler can **return** that answer instead of throwing:
+
+| Handler                                                                      | Return                                       |
+| ---------------------------------------------------------------------------- | -------------------------------------------- |
+| `changeToMode` on any mode cluster (`rvcRunMode`, `rvcCleanMode`, and so on) | `{ status, statusText }`                     |
+| `rvcOperationalState.pause`, `resume`, `goHome`                              | `{ commandResponseState: { errorStateId } }` |
+| `serviceArea.selectAreas`, `skipArea`                                        | `{ status, statusText }`                     |
+| `mediaPlayback` commands                                                     | `{ status }`                                 |
+| `keypadInput.sendKey`                                                        | `{ status }`                                 |
+
+A status other than `0` (success) refuses the command, and the state stays as it was. Returning nothing means the command worked, and throwing still reports a failure. For every other handler, the returned value is ignored.
+
+The status values are the enums on `api.matter.types` — for a vacuum, `RvcRunMode.ModeChangeStatus` and `RvcOperationalState.ErrorState`:
+
+```js
+const handlers = {
+  rvcRunMode: {
+    changeToMode: async ({ newMode }) => {
+      if (await myVacuum.isDustBinMissing()) {
+        return {
+          status: api.matter.types.RvcRunMode.ModeChangeStatus.DustBinMissing,
+          statusText: 'The dust bin is missing',
+        }
+      }
+      await myVacuum.setMode(newMode)
+    },
+  },
+  rvcOperationalState: {
+    resume: async () => {
+      if (await myVacuum.isStuck()) {
+        return {
+          commandResponseState: { errorStateId: api.matter.types.RvcOperationalState.ErrorState.Stuck },
+        }
+      }
+      await myVacuum.resume()
+    },
+  },
+}
+```
+
+## Importing from the homebridge package
+
 > Prefer `api.matter.status` to importing `MatterStatus` from the `homebridge` package. The import is a value import, so it resolves the package when your plugin file loads — which fails on installs that keep Homebridge in a separate `node_modules` tree, taking the whole plugin down with it. The `api` object your plugin already holds has no such problem.
+
+From Homebridge v2.5.1, the Matter **values** on the main `homebridge` entry (`MatterStatus`, `clusters`, `devices`, `deviceTypes`, `clusterNames`, the Matter error classes and enums) are deprecated, and will be removed from it in a later release. Importing any value from `'homebridge'` loads all of matter.js, about 150 MB, even on a bridge with Matter switched off. If you must import them, take them from the new `homebridge/matter` entry:
+
+```js
+import { MatterStatus } from 'homebridge/matter'
+```
+
+Types are fine from either entry, as `import type` costs nothing at run time.
