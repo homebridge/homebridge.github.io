@@ -46,9 +46,11 @@ Without AutoMode, `systemMode` must not start on Auto (`1`), `minSetpointDeadBan
 
 The full guide, covering every customisable device type: [Customising Features](https://github.com/homebridge-plugins/homebridge-matter/wiki/Customising-Features) in the homebridge-matter wiki.
 
-#### localTemperature is read-only
+#### Reporting the temperature
 
-`localTemperature` is the thermostat's own sensor reading and cannot be written. To report a temperature from a separate sensor, write `externalMeasuredIndoorTemperature` instead.
+Report the temperature through `externalMeasuredIndoorTemperature`. matter.js copies it, plus any `localTemperatureCalibration`, into `localTemperature`, which is what controllers read. Controllers cannot write `localTemperature`.
+
+On Homebridge v2.4.0 and earlier, that copy is only set up at the moment the bridge comes online. A thermostat registered after that never gets a reading, and Home shows 0°. This affects the main bridge, which goes online before plugins register, and any plugin slow to start on a child bridge. If you need to support those versions, set `localTemperature` to the same value yourself, both when registering and in every update. From v2.5.0 Homebridge sets up the copy for a late thermostat too, along with `externallyMeasuredOccupancy`.
 
 #### Handlers
 
