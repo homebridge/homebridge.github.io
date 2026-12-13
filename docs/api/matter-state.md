@@ -100,6 +100,8 @@ Two of these catch people out more than the rest.
 
 **Brightness starts at 1, not 0.** Zero is reserved, which is why the conversion clamps. A light at 0% is off — use the `OnOff` cluster for that, not a brightness of zero.
 
+Since Homebridge v2.6.0, a level outside the accessory's `minLevel` to `maxLevel` is not refused when you register it: Matter quietly moves it to the nearest end of the range, so `300` becomes `254` and `0` becomes `1`. Homebridge logs a warning when this happens, naming the accessory, the level you sent and the level Matter uses instead. To fix it, convert to the Matter range as shown in the table, and turn an accessory that is off off with the `OnOff` cluster. An `updateAccessoryState` call with a level outside the range is still refused.
+
 **Colour temperature is in mireds**, which are reciprocal — a _larger_ mired value is a _warmer_ light. The same formula converts both ways:
 
 ```js

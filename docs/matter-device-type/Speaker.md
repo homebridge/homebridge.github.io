@@ -15,7 +15,9 @@ const percent = Math.round((level / 254) * 100)
 const level = Math.max(1, Math.round((percent / 100) * 254))
 ```
 
-A volume change can arrive as `levelControl.moveToLevel` or as `levelControl.moveToLevelWithOnOff`, depending on the controller, so handle both. The `WithOnOff` form also changes the mute: raising the level unmutes the speaker, and taking it to the minimum mutes it.
+A volume change can arrive as `levelControl.moveToLevel` or as `levelControl.moveToLevelWithOnOff`, depending on the controller, so handle both. The `WithOnOff` form also changes the mute: raising the level unmutes the speaker, and taking it to the minimum mutes it. With a `moveToLevelWithOnOff` handler, that handler makes the mute change itself. With only a `moveToLevel` handler (since Homebridge v2.6.0), your `onOff.on` or `onOff.off` handler is called for the mute change, after the level handler.
+
+A plain `moveToLevel` sent while the speaker is muted is ignored, as Matter requires, and your handler is not called for it.
 
 ```js
 const clusters = {
