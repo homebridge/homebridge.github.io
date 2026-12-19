@@ -76,4 +76,4 @@ service.getCharacteristic(this.api.hap.Characteristic.On)
 
 ### Everything else
 
-`api.hap` contains far more than the helpers above — camera and TV controllers, the data stream API, colour utilities and the underlying accessory classes. The full API is documented in the [HAP-NodeJS reference](https://developers.homebridge.io/HAP-NodeJS/modules.html).
+`api.hap` contains far more than the helpers above — camera and TV controllers, the data stream API, colour utilities and the underlying accessory classes. The full API is documented in the [HAP-NodeJS reference](https://developers.homebridge.io/hap-nodejs/modules.html).

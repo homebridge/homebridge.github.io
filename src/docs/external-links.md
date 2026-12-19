@@ -10,7 +10,7 @@ Everything useful that lives outside this site.
 
 ## Reference documentation
 
-- [HAP-NodeJS API reference](https://developers.homebridge.io/HAP-NodeJS/modules.html) — the generated documentation for every type in the library behind [api.hap](api/hap), including the parts this site does not cover.
+- [HAP-NodeJS API reference](https://developers.homebridge.io/hap-nodejs/modules.html) — the generated documentation for every type in the library behind [api.hap](api/hap), including the parts this site does not cover.
 - [Homebridge UI API reference](https://github.com/homebridge/homebridge-config-ui-x/wiki/API-Reference) — the UI's own HTTP API, with Swagger docs you can run locally.
 - [Matter specification](https://csa-iot.org/all-solutions/matter/) — the Connectivity Standards Alliance's own specification, which the [device types](matter-device-type) and clusters follow.
 - [HomeKit glossary of terms](https://github.com/homebridge/homebridge/wiki/HomeKit-Glossary-of-Terms) — worth a look if the HomeKit vocabulary is new to you.

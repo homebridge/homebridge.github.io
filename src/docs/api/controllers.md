@@ -67,4 +67,4 @@ The controller still handles setup with HomeKit and still saves the schedule acr
 
 `RemoteController` implements the Apple TV remote that appears in Control Center — the directional pad, playback controls and the audio channel for Siri. It is a large, specialised API used by a small number of plugins.
 
-If you are building one, work from the [HAP-NodeJS reference](https://developers.homebridge.io/HAP-NodeJS/modules.html), which documents the controller, its events and the button types in full.
+If you are building one, work from the [HAP-NodeJS reference](https://developers.homebridge.io/hap-nodejs/modules.html), which documents the controller, its events and the button types in full.
