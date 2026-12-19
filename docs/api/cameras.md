@@ -168,4 +168,4 @@ Event triggers are worked out for you: motion is enabled when a motion sensor is
 
 ## Further reading
 
-The camera APIs have more surface than this page covers — RTP proxying, custom operating-mode characteristics and the data stream transport. The generated [HAP-NodeJS reference](https://developers.homebridge.io/HAP-NodeJS/modules.html) documents every type, and the [camera plugin template](https://github.com/homebridge/homebridge-plugin-camera-template) shows a working delegate end to end.
+The camera APIs have more surface than this page covers — RTP proxying, custom operating-mode characteristics and the data stream transport. The generated [HAP-NodeJS reference](https://developers.homebridge.io/hap-nodejs/modules.html) documents every type, and the [camera plugin template](https://github.com/homebridge/homebridge-plugin-camera-template) shows a working delegate end to end.
