@@ -156,6 +156,108 @@
         ]
     },
     {
+        "name": "CameraAVCStreamManagement",
+        "displayName": "Camera Avc Stream Management",
+        "UUID": "00008034-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "0000805D-0000-1000-8000-0026BB765291",
+            "0000805F-0000-1000-8000-0026BB765291",
+            "0000805E-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraBufferManagement",
+        "displayName": "Camera Buffer Management",
+        "UUID": "00008000-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008017-0000-1000-8000-0026BB765291",
+            "00008013-0000-1000-8000-0026BB765291",
+            "00008014-0000-1000-8000-0026BB765291",
+            "00008015-0000-1000-8000-0026BB765291",
+            "00008016-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraCapabilities",
+        "displayName": "Camera Capabilities",
+        "UUID": "00008010-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008011-0000-1000-8000-0026BB765291",
+            "00000037-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": [
+            "00000227-0000-1000-8000-0026BB765291"
+        ]
+    },
+    {
+        "name": "CameraClientCertificateManagement",
+        "displayName": "Camera Client Certificate Management",
+        "UUID": "00008080-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008082-0000-1000-8000-0026BB765291",
+            "00008083-0000-1000-8000-0026BB765291",
+            "00008081-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraGlobalOperatingMode",
+        "displayName": "Camera Global Operating Mode",
+        "UUID": "00008032-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "0000021D-0000-1000-8000-0026BB765291",
+            "0000021B-0000-1000-8000-0026BB765291",
+            "00008041-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": [
+            "00000227-0000-1000-8000-0026BB765291",
+            "0000011B-0000-1000-8000-0026BB765291",
+            "00000232-0000-1000-8000-0026BB765291",
+            "0000021C-0000-1000-8000-0026BB765291",
+            "00000277-0000-1000-8000-0026BB765291"
+        ]
+    },
+    {
+        "name": "CameraKeyManagement",
+        "displayName": "Camera Key Management",
+        "UUID": "00008050-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008051-0000-1000-8000-0026BB765291",
+            "00008052-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraMotionZones",
+        "displayName": "Camera Motion Zones",
+        "UUID": "00008021-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "000000B0-0000-1000-8000-0026BB765291",
+            "00008022-0000-1000-8000-0026BB765291",
+            "0000805B-0000-1000-8000-0026BB765291",
+            "00000037-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraMultiTierRTPStreamManagement",
+        "displayName": "Camera Multi Tier Rtp Stream Management",
+        "UUID": "00008031-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008045-0000-1000-8000-0026BB765291",
+            "0000805B-0000-1000-8000-0026BB765291",
+            "00008041-0000-1000-8000-0026BB765291",
+            "00008044-0000-1000-8000-0026BB765291",
+            "00008043-0000-1000-8000-0026BB765291",
+            "00000075-0000-1000-8000-0026BB765291",
+            "00000116-0000-1000-8000-0026BB765291",
+            "00000118-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
         "name": "CameraOperatingMode",
         "displayName": "Camera Operating Mode",
         "UUID": "0000021A-0000-1000-8000-0026BB765291",
@@ -171,6 +273,18 @@
             "0000021C-0000-1000-8000-0026BB765291",
             "00000224-0000-1000-8000-0026BB765291"
         ]
+    },
+    {
+        "name": "CameraPrivacyZones",
+        "displayName": "Camera Privacy Zones",
+        "UUID": "00008020-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "000000B0-0000-1000-8000-0026BB765291",
+            "00008022-0000-1000-8000-0026BB765291",
+            "0000805B-0000-1000-8000-0026BB765291",
+            "00000037-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
     },
     {
         "name": "CameraRecordingManagement",
@@ -202,6 +316,34 @@
         "optionalCharacteristics": [
             "000000B0-0000-1000-8000-0026BB765291"
         ]
+    },
+    {
+        "name": "CameraSensorOperatingMode",
+        "displayName": "Camera Sensor Operating Mode",
+        "UUID": "00008035-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "00008088-0000-1000-8000-0026BB765291",
+            "0000805B-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
+    },
+    {
+        "name": "CameraWebRTCStreamManagement",
+        "displayName": "Camera Web Rtc Stream Management",
+        "UUID": "00008033-0000-1000-8000-0026BB765291",
+        "requiredCharacteristics": [
+            "0000805B-0000-1000-8000-0026BB765291",
+            "00008041-0000-1000-8000-0026BB765291",
+            "00008057-0000-1000-8000-0026BB765291",
+            "00008054-0000-1000-8000-0026BB765291",
+            "00008058-0000-1000-8000-0026BB765291",
+            "00008053-0000-1000-8000-0026BB765291",
+            "00008056-0000-1000-8000-0026BB765291",
+            "0000805A-0000-1000-8000-0026BB765291",
+            "00008059-0000-1000-8000-0026BB765291",
+            "0000805C-0000-1000-8000-0026BB765291"
+        ],
+        "optionalCharacteristics": []
     },
     {
         "name": "CarbonDioxideSensor",
@@ -599,7 +741,9 @@
             "00000075-0000-1000-8000-0026BB765291",
             "00000077-0000-1000-8000-0026BB765291",
             "00000079-0000-1000-8000-0026BB765291",
-            "0000007A-0000-1000-8000-0026BB765291"
+            "0000007A-0000-1000-8000-0026BB765291",
+            "00008086-0000-1000-8000-0026BB765291",
+            "00008087-0000-1000-8000-0026BB765291"
         ]
     },
     {

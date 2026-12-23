@@ -1,5 +1,47 @@
 [
     {
+        "name": "AVCStreamNegotiation",
+        "displayName": "AVC Stream Negotiation",
+        "UUID": "0000805D-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "AVCStreamingControl",
+        "displayName": "AVC Streaming Control",
+        "UUID": "0000805F-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "AVCViewerRegistration",
+        "displayName": "AVC Viewer Registration",
+        "UUID": "0000805E-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "AccessCodeControlPoint",
         "displayName": "Access Code Control Point",
         "UUID": "00000262-0000-1000-8000-0026BB765291",
@@ -9,7 +51,9 @@
                 "pr",
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true,
+            "sensitive": true
         },
         "constValues": []
     },
@@ -329,6 +373,74 @@
         "constValues": []
     },
     {
+        "name": "BufferActivityCommand",
+        "displayName": "Buffer Activity Command",
+        "UUID": "00008017-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "BufferEventCommand",
+        "displayName": "Buffer Event Command",
+        "UUID": "00008014-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "adminOnlyAccess": [
+                1
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "BufferEventSequenceNumber",
+        "displayName": "Buffer Event Sequence Number",
+        "UUID": "00008015-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "uint32",
+            "perms": [
+                "ev",
+                "pr"
+            ],
+            "minValue": 0,
+            "maxValue": 4294967295,
+            "minStep": 1
+        },
+        "constValues": []
+    },
+    {
+        "name": "BufferUploadCommand",
+        "displayName": "Buffer Upload Command",
+        "UUID": "00008013-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "adminOnlyAccess": [
+                1
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
         "name": "ButtonEvent",
         "displayName": "Button Event",
         "UUID": "00000126-0000-1000-8000-0026BB765291",
@@ -369,6 +481,113 @@
         "constValues": []
     },
     {
+        "name": "CameraCapabilitiesData",
+        "displayName": "Camera Capabilities",
+        "UUID": "00008011-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraClientCSR",
+        "displayName": "Camera Client CSR",
+        "UUID": "00008081-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "adminOnlyAccess": [
+                1
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraClientCertificate",
+        "displayName": "Camera Client Certificate",
+        "UUID": "00008082-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "tw"
+            ],
+            "adminOnlyAccess": [
+                0,
+                1
+            ],
+            "transient": true,
+            "sensitive": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraClientCertificateStatus",
+        "displayName": "Camera Client Certificate Status",
+        "UUID": "00008083-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraICECandidates",
+        "displayName": "Camera ICE Candidates",
+        "UUID": "00008055-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraKey",
+        "displayName": "Camera Key",
+        "UUID": "00008051-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pw",
+                "tw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ],
+            "transient": true,
+            "sensitive": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraKeyID",
+        "displayName": "Camera Key ID",
+        "UUID": "00008052-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "CameraOperatingModeIndicator",
         "displayName": "Camera Operating Mode Indicator",
         "UUID": "0000021D-0000-1000-8000-0026BB765291",
@@ -386,6 +605,9 @@
             "validValues": [
                 0,
                 1
+            ],
+            "adminOnlyAccess": [
+                1
             ]
         },
         "constValues": [
@@ -398,6 +620,42 @@
                 "value": 1
             }
         ]
+    },
+    {
+        "name": "CameraRecordingPublishingPoint",
+        "displayName": "Camera Recording Publishing Point",
+        "UUID": "00008016-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw"
+            ],
+            "adminOnlyAccess": [
+                0,
+                1
+            ],
+            "transient": true,
+            "sensitive": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "CameraZones",
+        "displayName": "Camera Zones",
+        "UUID": "00008022-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr",
+                "pw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ]
+        },
+        "constValues": []
     },
     {
         "name": "CarbonDioxideDetected",
@@ -700,6 +958,19 @@
         ]
     },
     {
+        "name": "ContributingSensors",
+        "displayName": "Contributing Sensors",
+        "UUID": "00008086-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "CoolingThresholdTemperature",
         "displayName": "Cooling Threshold Temperature",
         "UUID": "0000000D-0000-1000-8000-0026BB765291",
@@ -726,7 +997,8 @@
             "perms": [
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -1219,6 +1491,24 @@
         "constValues": []
     },
     {
+        "name": "Dewarp",
+        "displayName": "Dewarp",
+        "UUID": "00008088-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "bool",
+            "perms": [
+                "ev",
+                "pr",
+                "pw",
+                "tw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "DiagonalFieldOfView",
         "displayName": "Diagonal Field Of View",
         "UUID": "00000224-0000-1000-8000-0026BB765291",
@@ -1303,6 +1593,9 @@
             "maxValue": 1,
             "validValues": [
                 0,
+                1
+            ],
+            "adminOnlyAccess": [
                 1
             ]
         },
@@ -1396,6 +1689,9 @@
                 "ev",
                 "pr",
                 "pw"
+            ],
+            "adminOnlyAccess": [
+                1
             ]
         },
         "constValues": []
@@ -1521,6 +1817,9 @@
             "minStep": 1,
             "validValues": [
                 0,
+                1
+            ],
+            "adminOnlyAccess": [
                 1
             ]
         },
@@ -2119,6 +2418,9 @@
             "validValues": [
                 0,
                 1
+            ],
+            "adminOnlyAccess": [
+                1
             ]
         },
         "constValues": [
@@ -2240,6 +2542,24 @@
         "constValues": []
     },
     {
+        "name": "MotionEnabled",
+        "displayName": "Motion Enabled",
+        "UUID": "00008087-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "bool",
+            "perms": [
+                "ev",
+                "pr",
+                "pw",
+                "tw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "MultifunctionButton",
         "displayName": "Multifunction Button",
         "UUID": "0000026B-0000-1000-8000-0026BB765291",
@@ -2278,7 +2598,9 @@
                 "pr",
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true,
+            "sensitive": true
         },
         "constValues": []
     },
@@ -2319,7 +2641,8 @@
                 "pw",
                 "tw",
                 "wr"
-            ]
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -2335,7 +2658,9 @@
                 "pw",
                 "tw",
                 "wr"
-            ]
+            ],
+            "transient": true,
+            "sensitive": true
         },
         "constValues": []
     },
@@ -2349,7 +2674,8 @@
                 "pr",
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -2594,6 +2920,9 @@
             ],
             "validValues": [
                 0,
+                1
+            ],
+            "adminOnlyAccess": [
                 1
             ]
         },
@@ -2869,7 +3198,25 @@
                 "ev",
                 "pr",
                 "pw"
+            ],
+            "adminOnlyAccess": [
+                1
             ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "RTPStreamingControl",
+        "displayName": "RTP Streaming Control",
+        "UUID": "00008045-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -2911,6 +3258,9 @@
             ],
             "validValues": [
                 0,
+                1
+            ],
+            "adminOnlyAccess": [
                 1
             ]
         },
@@ -3414,6 +3764,18 @@
         "constValues": []
     },
     {
+        "name": "SensorUUID",
+        "displayName": "Sensor UUID",
+        "UUID": "0000805B-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "data",
+            "perms": [
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "SerialNumber",
         "displayName": "Serial Number",
         "UUID": "00000030-0000-1000-8000-0026BB765291",
@@ -3509,7 +3871,8 @@
                 "pr",
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -3522,7 +3885,9 @@
             "perms": [
                 "pr",
                 "pw"
-            ]
+            ],
+            "transient": true,
+            "sensitive": true
         },
         "constValues": []
     },
@@ -3535,7 +3900,8 @@
             "perms": [
                 "pw",
                 "wr"
-            ]
+            ],
+            "transient": true
         },
         "constValues": []
     },
@@ -3918,6 +4284,24 @@
         ]
     },
     {
+        "name": "StreamingEnabled",
+        "displayName": "Streaming Enabled",
+        "UUID": "00008041-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "bool",
+            "perms": [
+                "ev",
+                "pr",
+                "pw",
+                "tw"
+            ],
+            "adminOnlyAccess": [
+                1
+            ]
+        },
+        "constValues": []
+    },
+    {
         "name": "StreamingStatus",
         "displayName": "Streaming Status",
         "UUID": "00000120-0000-1000-8000-0026BB765291",
@@ -3978,6 +4362,19 @@
         "props": {
             "format": "tlv8",
             "perms": [
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "SupportedAudioStreamTiers",
+        "displayName": "Supported Audio Stream Tiers",
+        "UUID": "00008044-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
                 "pr"
             ]
         },
@@ -4149,6 +4546,19 @@
         "props": {
             "format": "tlv8",
             "perms": [
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "SupportedVideoStreamTiers",
+        "displayName": "Supported Video Stream Tiers",
+        "UUID": "00008043-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
                 "pr"
             ]
         },
@@ -5043,6 +5453,126 @@
             "minValue": 0,
             "maxValue": 100,
             "minStep": 1
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCNumberOfActiveSessions",
+        "displayName": "WebRTC Number Of Active Sessions",
+        "UUID": "00008057-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "uint8",
+            "perms": [
+                "ev",
+                "pr"
+            ],
+            "minValue": 0,
+            "maxValue": 255,
+            "minStep": 1
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCProvideAnswer",
+        "displayName": "WebRTC Provide Answer",
+        "UUID": "00008054-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCReoffer",
+        "displayName": "WebRTC Reoffer",
+        "UUID": "00008058-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true,
+            "sensitive": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCSolicitOffer",
+        "displayName": "WebRTC Solicit Offer",
+        "UUID": "00008053-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true,
+            "sensitive": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCStreamingControl",
+        "displayName": "WebRTC Streaming Control",
+        "UUID": "00008056-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCSupportedAudioStreamTiers",
+        "displayName": "WebRTC Supported Audio Stream Tiers",
+        "UUID": "0000805A-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCSupportedVideoStreamTiers",
+        "displayName": "WebRTC Supported Video Stream Tiers",
+        "UUID": "00008059-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "ev",
+                "pr"
+            ]
+        },
+        "constValues": []
+    },
+    {
+        "name": "WebRTCUpdateSession",
+        "displayName": "WebRTC Update Session",
+        "UUID": "0000805C-0000-1000-8000-0026BB765291",
+        "props": {
+            "format": "tlv8",
+            "perms": [
+                "pr",
+                "pw",
+                "wr"
+            ],
+            "transient": true,
+            "sensitive": true
         },
         "constValues": []
     },
