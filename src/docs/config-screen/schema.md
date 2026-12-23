@@ -202,12 +202,14 @@ Arrays of any size are supported using the JSON Schema `array` type. Arrays of o
 
 #### Empty Arrays Show A Blank First Row
 
-When an array has no entries yet, the form still renders the fields for a first item, as if one existed. This is how the underlying form library works, and it has two consequences worth designing around:
+From Homebridge UI v5.31.0, an array with no entries shows only its add button. An array with `minItems` still starts with that many items.
+
+Before v5.31.0, the form rendered the fields for a first item even when the array was empty, as if one existed. If your plugin supports older versions of the UI, there are two consequences worth designing around:
 
 - **Defaults inside array items create phantom entries.** If any property inside your array items has a `default`, that blank first row picks the default up — and it will be saved into the user's config as a real entry, even though the user never added one.
 - **Required fields inside array items fail validation immediately.** If your item schema marks fields as `required`, the blank first row is invalid the moment the form opens, and the user sees errors for an entry they never created.
 
-There are two reliable ways to avoid this:
+There are two reliable ways to avoid this on those versions:
 
 1. **Do not mark fields inside array items as `required`.** Validate them in your plugin code instead, and log a clear message when an entry is incomplete. This is the simplest fix and right for most plugins.
 2. **Hide the array until the user opts in.** Add a boolean property (for example `addExtraDevices`) and gate the array's form section behind a [conditional display](#conditional-display) rule such as `"condition": {"functionBody": "return model.addExtraDevices"}`. The array's form is then never built — and no blank row exists — until the user asks for it.
