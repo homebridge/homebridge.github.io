@@ -96,7 +96,11 @@ From Homebridge v2.5.1, lights and plugs can also get `identify.triggerEffect`, 
 const handlers = {
   identify: {
     identify: async ({ identifyTime }) => {
-      await myLightApi.flash(identifyTime)
+      if (identifyTime === 0) {
+        await myLightApi.stopFlashing()
+      } else {
+        await myLightApi.flash(identifyTime)
+      }
     },
     triggerEffect: async ({ effectIdentifier }) => {
       if (effectIdentifier === 0) {
@@ -106,5 +110,7 @@ const handlers = {
   },
 }
 ```
+
+An `identifyTime` of `0` means stop. A controller can send it itself, and from Homebridge v2.6.0 Homebridge also calls your handler with `0` when an identify is stopped early in another way, such as by an effect. Stop any flashing or sound, and do not start it again. Your handler is not called when the time simply runs out.
 
 The controller has already been answered when `triggerEffect` runs, so it cannot refuse the effect. An error it throws is only logged.
