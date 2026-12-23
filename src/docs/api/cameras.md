@@ -9,6 +9,15 @@ Two things about cameras catch people out before any code is written:
 - **A camera must be published as an [external accessory](api/hap-platform-methods#apipublishexternalaccessories).** It cannot go through the Homebridge bridge, so the user pairs it separately using the code printed in the log.
 - **Streaming is your plugin's job.** HomeKit only tells you where to send video and how it wants it encoded. Getting the camera's feed into that shape is usually FFmpeg's work, and that is where most of the effort goes.
 
+## Two ways to set up a camera
+
+From Homebridge v2.6.0, a camera can be set up in one of two forms. The options you pass to `CameraController` decide which:
+
+- **The legacy form** is the one described on this page: a `delegate` and `streamingOptions`. It is not deprecated, and it works on every version of iOS that Homebridge supports.
+- **The modern form** is for homes on iOS 27 or later. You pass `cameraCapabilities` instead. See [Cameras in the modern form](#cameras-in-the-modern-form).
+
+A camera uses one form or the other, never both.
+
 ## Setting up the controller
 
 The controller is created with the streaming options your camera supports, plus the delegate that does the work, then attached to the accessory:
@@ -75,7 +84,7 @@ This is called far more often than the stream is — every time a camera tile is
 
 HomeKit is about to start a stream and is telling you where to send it. The request contains the target address, the ports for video and audio, and the SRTP keys and salts for each.
 
-Your job is to reserve the ports you will send _from_ and answer with them, along with an SSRC for each stream and your own SRTP key. Save the request's details against `request.sessionID` — you will need them when the stream actually starts.
+Your job is to reserve the ports you will send _from_ and answer with them, along with an SSRC for each stream and your own SRTP key. From Homebridge v2.6.0, you have 9 seconds to call the callback. After that the session is ended, and `handleStreamRequest` is called with `stop`. Save the request's details against `request.sessionID` — you will need them when the stream actually starts.
 
 ### handleStreamRequest
 
@@ -165,6 +174,89 @@ The recording delegate provides:
 - **`closeRecordingStream(streamId, reason)`** — stop and tidy up.
 
 Event triggers are worked out for you: motion is enabled when a motion sensor is configured, and doorbell when the `DoorbellController` is used.
+
+## Changing a camera while it runs
+
+A camera's options are read once, when you create the controller. From Homebridge v2.6.0, you can give a running camera new options without a restart. For example, the camera may have gained a new resolution or a motion sensor. Create a new controller with the new options, then swap it in:
+
+```js
+const replacement = this.buildCamera()
+
+if (accessory.replaceController) {
+  accessory.replaceController(this.cameraController, replacement)
+  this.cameraController = replacement
+}
+```
+
+- **Check that the method exists**, as above. Older versions of Homebridge do not have it, so there the change has to wait for the next restart.
+- **What stays**: the pairing, the camera's services, and the user's automations and camera settings.
+- **What ends**: any open live view, recording or snapshot, as a restart would end them.
+- **Leave some changes to a restart**: changing between the legacy and modern forms, adding or removing a video sensor, and turning recording support on or off.
+
+If the camera is a cached platform accessory, call `api.updatePlatformAccessories([accessory])` afterwards to save it. The [HAP-NodeJS upgrade guide](https://github.com/homebridge/HAP-NodeJS/blob/latest/guides/UpgradingCameraPlugins.md#changing-a-camera-while-it-runs) has the full rules.
+
+## Cameras in the modern form
+
+The modern form adds the camera features Apple introduced with iOS 27: live video in several qualities, views from away over WebRTC, and recordings that the camera uploads itself. HAP-NodeJS does most of the work. There is no `prepareStream`, no session to track and no recording delegate to write.
+
+It needs all of these:
+
+- Homebridge v2.6.0 or later, which includes HAP-NodeJS v2.4.0
+- A home on iOS 27 or later
+- A camera feed that you can provide as HEVC (H.265) video with Opus audio. A camera that can only produce H.264 stays in the legacy form.
+
+Instead of `delegate` and `streamingOptions`, you describe the camera in `cameraCapabilities`:
+
+```js
+const cameraController = new this.api.hap.CameraController({
+  cameraCapabilities: {
+    snapshot: async (request, signal) => await this.grabStillImage(request, signal),
+    streaming: { delegate: myTierDelegate },
+    videoSensors: [
+      {
+        uuid: this.api.hap.uuid.generate(device.mac), // must stay the same across restarts
+        intent: this.api.hap.CameraSensorIntent.MAIN,
+        dimensions: { width: 3840, height: 2160 },
+        audio: { bitrate: 24 },
+        tiers: [ // bitrates are in kbps
+          {
+            id: 1,
+            width: 3840,
+            height: 2160,
+            frameRate: 30,
+            bitrate: 4500,
+            quality: this.api.hap.CameraVideoQuality.HIGH
+          },
+          {
+            id: 2,
+            width: 1920,
+            height: 1080,
+            frameRate: 30,
+            bitrate: 1700,
+            quality: this.api.hap.CameraVideoQuality.MEDIUM
+          },
+          {
+            id: 3,
+            width: 640,
+            height: 360,
+            frameRate: 15,
+            bitrate: 180,
+            quality: this.api.hap.CameraVideoQuality.LOW
+          },
+        ],
+      }
+    ],
+  },
+  sensors: { motion: true },
+})
+```
+
+Most plugins will want to support both forms. Check `api.hap.HAPLibraryVersion()` before you use the modern form, and fall back to the legacy form if the constructor throws.
+
+Two guides in the HAP-NodeJS repository cover the rest:
+
+- [Upgrading a Camera Plugin](https://github.com/homebridge/HAP-NodeJS/blob/latest/guides/UpgradingCameraPlugins.md) — how to move a plugin over, with FFmpeg recipes and a checklist
+- [HomeKit Cameras in iOS 27](https://github.com/homebridge/HAP-NodeJS/blob/latest/guides/HKSV3Protocol.md) — how the new features work underneath
 
 ## Further reading
 

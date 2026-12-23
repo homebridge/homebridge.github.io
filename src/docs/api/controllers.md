@@ -8,6 +8,8 @@ accessory.configureController(controller)
 
 `accessory.removeController(controller)` detaches one again.
 
+`accessory.replaceController(controller, replacement)` swaps a running camera's controller for a new one, without a restart. It is for cameras and doorbells only, and needs Homebridge v2.6.0 or later. See [Changing a camera while it runs](api/cameras#changing-a-camera-while-it-runs).
+
 Controllers persist their own state with the accessory, so anything a controller negotiated with HomeKit survives a Homebridge restart without your plugin storing it.
 
 The controllers available are:
