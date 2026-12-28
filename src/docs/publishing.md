@@ -30,9 +30,9 @@ You ask for the checks once. After that, each new stable version is checked by i
 
 Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
 
-See [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) for the full list and for how to ask for the checks.
+See [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) for the full list and for how to ask for the checks.
 
-This replaces the **Verified By Homebridge** program, where a person reviewed a plugin once, and normally only one plugin for each brand was accepted. Now every plugin can be certified, also a fork, and each new version is checked again. See [Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed).
+This replaces the **Verified By Homebridge** program, where a person reviewed a plugin once, and normally only one plugin for each brand was accepted. Now every plugin can be certified, also a fork, and each new version is checked again. See [Why we changed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#why-we-changed).
 
 ## Co-maintained with Homebridge
 
