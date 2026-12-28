@@ -34,13 +34,13 @@ See [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) fo
 
 This replaces the **Verified By Homebridge** program, where a person reviewed a plugin once, and normally only one plugin for each brand was accepted. Now every plugin can be certified, also a fork, and each new version is checked again. See [Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed).
 
-## Scoped plugins
+## Co-maintained with Homebridge
 
 Some plugins are published under the `@homebridge-plugins/` npm scope — for example `@homebridge-plugins/homebridge-example` rather than `homebridge-example`.
 
-This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A scoped plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. Scoped plugins go through the same checks as all others, so a scoped plugin can also be certified.
+This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A co-maintained plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. We used to call these scoped plugins. They go through the same checks as all others, so they can also be certified.
 
-Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) for the full explanation and the list of plugins that have moved.
+Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) for the full explanation and the list of plugins that have moved.
 
 ## Donation links
 
