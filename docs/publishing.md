@@ -22,7 +22,7 @@ Homebridge checks plugins automatically. A plugin that is on the Homebridge list
 You ask for the checks once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
 
 - Be a [platform plugin](api/platform-plugins)
-- Be published to npm, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
+- Be published to npm as a normal version and not a beta, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
 - Declare its [transport keywords](/#/#declaring-supported-transports)
 - Be free to use, with no licence key, trial or paid version
 - Have its source and releases on GitHub, with issues enabled, and with a version that is not older than the one on npm
@@ -30,7 +30,8 @@ You ask for the checks once. After that, each new stable version is checked by i
 - Install successfully, without install scripts of its own
 - Have a valid [config schema](/#/config-screen/schema), with a `name` setting and a `pluginAlias` that matches the code
 - Not stop Homebridge from starting, both with and without settings
-- Not crash when the network fails, and stop in time when Homebridge stops
+- Not crash when there is no network or internet, or when a setting is wrong, and stop in time when Homebridge stops
+- Not write passwords or keys from its settings to the log, also not with debug on
 - Use a different `pluginAlias` from the original plugin, if it is a fork
 
 Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
