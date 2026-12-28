@@ -39,8 +39,8 @@ For the full table of what each combination does, see [Matter Plugins](https://g
 
 ---
 
-## Plugin Checks
+## Certified by Homebridge
 
 When developing a Homebridge plugin, it is best practice to follow the criteria of the Homebridge plugin checks, whether you intend to ask for the checks or not. This ensures that your plugin is compatible with the widest range of Homebridge setups and provides the best possible user experience.
 
-For more information about the checks, see [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks).
+For more information about the checks, see [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge).
