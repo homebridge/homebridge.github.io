@@ -15,6 +15,8 @@ Also declare your [transport keywords](/#/#declaring-supported-transports) so th
 
 ## Certified by Homebridge
 
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
+
 Homebridge checks plugins automatically. A plugin that is on the Homebridge list, and whose newest version passes, is **Certified by Homebridge**. From v5.31.1, the Homebridge UI shows this as a shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
 
 You ask for the checks once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
@@ -36,11 +38,13 @@ This replaces the **Verified By Homebridge** program, where a person reviewed a 
 
 ## Co-maintained with Homebridge
 
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-co-maintained.svg" width="96" alt="">
+
 Some plugins are published under the `@homebridge-plugins/` npm scope — for example `@homebridge-plugins/homebridge-example` rather than `homebridge-example`.
 
 This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A co-maintained plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. We used to call these scoped plugins. They go through the same checks as all others, so they can also be certified.
 
-Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) for the full explanation and the list of plugins that have moved.
+Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) for the full explanation and the list of plugins that have moved.
 
 ## Donation links
 
