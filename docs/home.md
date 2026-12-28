@@ -31,7 +31,7 @@ Your plugin should say which transports it publishes accessories over, using `pa
 
 Most plugins are HAP-only and want `supports-hap` on its own. Declare both if your plugin does both.
 
-**If you declare one transport keyword, declare every transport you support** — the Homebridge UI treats a declaration as complete. In particular, `supports-matter` on its own means Matter-only, and the UI will set new child bridges up with HAP disabled. Declaring no keywords at all is still fine and keeps the existing behaviour.
+**If you declare one transport keyword, declare every transport you support** — the Homebridge UI treats a declaration as complete. In particular, `supports-matter` on its own means Matter-only, and the UI will set new child bridges up with HAP disabled. A plugin with no transport keyword still works as before, but it cannot be [Certified by Homebridge](#certified-by-homebridge).
 
 The plugin templates already include `supports-hap`, so new plugins get this for free.
 
