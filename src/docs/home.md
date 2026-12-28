@@ -41,6 +41,21 @@ For the full table of what each combination does, see [Matter Plugins](https://g
 
 ## Certified by Homebridge
 
-When developing a Homebridge plugin, it is best practice to follow the criteria of the Homebridge plugin checks, whether you intend to ask for the checks or not. This ensures that your plugin is compatible with the widest range of Homebridge setups and provides the best possible user experience.
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-For more information about the checks, see [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge).
+Homebridge checks plugins automatically. A plugin that passes is **Certified by Homebridge**. From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results.
+
+It is good to keep to these checks from the start, also if you never ask for them. They help your plugin to work well on all kinds of Homebridge setups.
+
+- [Publishing Your Plugin](/#/publishing) — what your plugin has to do, in short
+- [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) — the full list of checks, and how to ask for them
+
+---
+
+## Co-maintained with Homebridge
+
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-co-maintained.svg" width="96" alt="">
+
+You can also look after your plugin together with the Homebridge team. It then moves to the `@homebridge-plugins/` name on npm. You stay the maintainer, and if you have no more time one day, the team can find someone to continue.
+
+- [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) — how it works, how to ask, and which plugins have moved
