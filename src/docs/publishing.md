@@ -24,6 +24,7 @@ You ask for the checks once. After that, each new stable version is checked by i
 - Be a [platform plugin](api/platform-plugins)
 - Be published to npm, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
 - Declare its [transport keywords](/#/#declaring-supported-transports)
+- Be free to use, with no licence key, trial or paid version
 - Have its source and releases on GitHub, with issues enabled, and with a version that is not older than the one on npm
 - Run on all supported LTS versions of Node.js, and support the current version of Homebridge
 - Install successfully, without install scripts of its own
