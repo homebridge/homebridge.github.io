@@ -1,6 +1,6 @@
 # Publishing Your Plugin
 
-A Homebridge plugin is an ordinary npm package, so publishing is `npm publish`. What follows covers the parts that are specific to Homebridge: getting listed, getting verified, and letting users support your work.
+A Homebridge plugin is an ordinary npm package, so publishing is `npm publish`. What follows covers the parts that are specific to Homebridge: getting listed, getting certified, and letting users support your work.
 
 ## Getting listed
 
@@ -13,36 +13,38 @@ Two things to check before the first release:
 
 Also declare your [transport keywords](/#/#declaring-supported-transports) so the UI knows whether your plugin publishes over HAP, Matter or both.
 
-## Verified By Homebridge
+## Certified by Homebridge
 
-Verification is a review by the Homebridge team. A verified plugin is marked in the Homebridge UI, ranks higher in search, and becomes eligible for [donation links](#donation-links).
+Homebridge checks plugins automatically. A plugin that is on the Homebridge list, and whose newest version passes, is **Certified by Homebridge**. From v5.31.1, the Homebridge UI shows this as a shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
 
-It is worth building to the criteria whether or not you apply, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
+You ask for the checks once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
 
-- Be a [dynamic platform](api/platform-plugins), and offer more than an existing verified plugin already does
-- Be published to npm, with source on GitHub and issues enabled, and a GitHub release with notes for each version
-- Run on all supported LTS versions of Node.js
-- Install successfully and **not start until it is configured**
-- Not run post-install scripts that modify the user's system
-- Not require a TTY or non-standard startup parameters, even for first-time setup
-- Implement a [config schema](/#/config-screen/schema) for the settings GUI
-- Contain no analytics or user tracking
-- Write any files it needs inside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath)
-- Catch and log its own errors rather than throwing unhandled exceptions
+- Be a [platform plugin](api/platform-plugins)
+- Be published to npm, with a licence, and with its source on GitHub and issues enabled
+- Run on all supported LTS versions of Node.js, and support the current version of Homebridge
+- Install successfully, without install scripts of its own
+- Have a valid [config schema](/#/config-screen/schema), with a `pluginAlias` that matches the code
+- Not stop Homebridge from starting, both with and without settings
+- Not crash when the network fails
+- Use a different `pluginAlias` from the original plugin, if it is a fork
 
-The criteria are reviewed over time, so check the [Verified By Homebridge](https://github.com/homebridge/plugins) repository for the current list and for how to submit your plugin.
+Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
+
+See [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) for the full list and for how to ask for the checks.
+
+This replaces the **Verified By Homebridge** program, where a person reviewed a plugin once, and normally only one plugin for each brand was accepted. Now every plugin can be certified, also a fork, and each new version is checked again. See [Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed).
 
 ## Scoped plugins
 
 Some plugins are published under the `@homebridge-plugins/` npm scope — for example `@homebridge-plugins/homebridge-example` rather than `homebridge-example`.
 
-This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A scoped plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. Every scoped plugin also meets the verification criteria.
+This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A scoped plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. Scoped plugins go through the same checks as all others, so a scoped plugin can also be certified.
 
 Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) for the full explanation and the list of plugins that have moved.
 
 ## Donation links
 
-A verified plugin can show a **Donate** button on its tile in the Homebridge UI. This matters because users increasingly install plugins from the UI and never see the GitHub page where support links usually live.
+A certified plugin can show a **Donate** button on its tile in the Homebridge UI. This matters because users increasingly install plugins from the UI and never see the GitHub page where support links usually live.
 
 It uses npm's standard `funding` field in `package.json`:
 
@@ -74,4 +76,4 @@ Several options can be offered at once:
 
 The `type` picks the icon shown: `github` for GitHub Sponsors, `paypal`, `patreon`, and `kofi` or `ko-fi` for Ko-fi. Anything else gets a generic link icon.
 
-The button only appears for plugins that are published to npm and [verified](#verified-by-homebridge).
+The button only appears for plugins that are published to npm and [certified](#certified-by-homebridge), or were verified before. Homebridge UI versions before v5.31.1 only show it for verified plugins.
