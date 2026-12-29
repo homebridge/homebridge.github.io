@@ -30,22 +30,22 @@ Is this your first plugin? You are very welcome, and nobody expects it to be per
 
 ### What a plugin has to do
 
-It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
+It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. The Homebridge UI shows users the same 10 points:
 
-- Be a [platform plugin](api/platform-plugins)
-- Be published to npm as a normal version and not a beta, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
-- Declare its [transport keywords](/#/#declaring-supported-transports)
-- Be free to use, with no licence key, trial or paid version
-- Have its source and releases on GitHub, with issues enabled, and with a version that is not older than the one on npm
-- Run on all supported LTS versions of Node.js, and support the current version of Homebridge
-- Install successfully, without install scripts of its own
-- Have a valid [config schema](/#/config-screen/schema), with a `name` setting and a `pluginAlias` that matches the code
-- Not stop Homebridge from starting, both with and without settings
-- Not crash when there is no network or internet, or when a setting is wrong, and stop in time when Homebridge stops
-- Not write passwords or keys from its settings to the log, also not with debug on
-- Use a different `pluginAlias` from the original plugin, if it is a fork
+1. **[It installs without problems](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#install)**: without install scripts of its own
+2. **[It supports the current versions of Homebridge and Node.js](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#versions)**: all supported LTS versions of Node.js
+3. **[Homebridge starts and stops normally with it](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#start)**: it is a [platform plugin](api/platform-plugins), and also starts without settings
+4. **[It does not crash when something goes wrong](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#crash)**: for example without internet, or with a wrong setting
+5. **[Its settings are correctly defined](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#settings)**: a valid [config schema](/#/config-screen/schema), with a `pluginAlias` that matches the code and is different from the original plugin, if it is a fork
+6. **[It is careful with passwords and your system](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#safe)**: no passwords or keys in the log, also not with debug on
+7. **[It is free, and its code is public](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#open)**: no licence key, trial or paid version. The source and releases are on GitHub, with a licence
+8. **[Its information is complete](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#details)**: a `homepage`, a `bugs.url`, [transport keywords](/#/#declaring-supported-transports) and more keywords than only `homebridge-plugin`
+9. **[It is kept up to date](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#current)**: not deprecated, and with a new version in the last year
+10. **[Friendly review of the code](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#review)**: we read the code for things that a script cannot see
 
-A new plugin has to do all of this before it is certified. After that, small points, such as a missing licence, `homepage` or `name` setting, only make its shield orange. The bigger ones, such as a crash or a password in the log, make it red. See [Should be fixed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#should-be-fixed) for the list of small points.
+The links go to the [technical list](https://github.com/homebridge/plugins/blob/latest/CHECKS.md), with every single check.
+
+A new plugin has to do all of this before it is certified. After that, small points, such as a missing licence, `homepage` or `name` setting, only make its shield orange. The bigger ones, such as a crash or a password in the log, make it red. The technical list shows which is which.
 
 Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
 
