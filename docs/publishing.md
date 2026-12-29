@@ -39,6 +39,8 @@ You ask for this once. After that, each new stable version is checked by itself.
 - Not write passwords or keys from its settings to the log, also not with debug on
 - Use a different `pluginAlias` from the original plugin, if it is a fork
 
+A new plugin has to do all of this before it is certified. After that, small points, such as a missing licence, `homepage` or `name` setting, only make its shield orange. The bigger ones, such as a crash or a password in the log, make it red. See [Should be fixed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#should-be-fixed) for the list of small points.
+
 Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
 
 See [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) for the full list and for how to ask for the checks.
