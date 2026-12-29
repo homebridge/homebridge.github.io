@@ -17,9 +17,14 @@ Also declare your [transport keywords](/#/#declaring-supported-transports) so th
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-Homebridge checks plugins automatically. A plugin that is on the Homebridge list, and whose newest version passes, is **Certified by Homebridge**. From v5.31.1, the Homebridge UI shows this as a shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
+A plugin that passes two steps is **Certified by Homebridge**:
 
-You ask for the checks once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
+1. **Automatic checks**, which test if your plugin installs, starts and follows the rules below.
+2. **[A friendly look at your code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code)**, where we read the code for things that a script cannot see.
+
+From v5.31.1, the Homebridge UI shows this as a shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
+
+You ask for this once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
 
 - Be a [platform plugin](api/platform-plugins)
 - Be published to npm as a normal version and not a beta, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
