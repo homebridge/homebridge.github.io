@@ -43,7 +43,7 @@ For the full table of what each combination does, see [Matter Plugins](https://g
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-Homebridge checks plugins automatically. A plugin that passes is **Certified by Homebridge**. From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results.
+A plugin that passes two steps is **Certified by Homebridge**: first the automatic checks, and then [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results.
 
 It is good to keep to these checks from the start, also if you never ask for them. They help your plugin to work well on all kinds of Homebridge setups.
 
