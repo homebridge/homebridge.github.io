@@ -31,7 +31,7 @@ Your plugin should say which transports it publishes accessories over, using `pa
 
 Most plugins are HAP-only and want `supports-hap` on its own. Declare both if your plugin does both.
 
-**If you declare one transport keyword, declare every transport you support** — the Homebridge UI treats a declaration as complete. In particular, `supports-matter` on its own means Matter-only, and the UI will set new child bridges up with HAP disabled. A plugin with no transport keyword still works as before, but it cannot be [Certified by Homebridge](#certified-by-homebridge).
+**If you declare one transport keyword, declare every transport you support** — the Homebridge UI treats a declaration as complete. In particular, `supports-matter` on its own means Matter-only, and the UI will set new child bridges up with HAP disabled. A plugin with no transport keyword still works as before, but a new plugin needs one before it can be [Certified by Homebridge](#certified-by-homebridge).
 
 The plugin templates already include `supports-hap`, so new plugins get this for free.
 
@@ -43,7 +43,7 @@ For the full table of what each combination does, see [Matter Plugins](https://g
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin that passes two steps is **Certified by Homebridge**: first the automatic checks, and then [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results.
+A plugin that passes two steps is **Certified by Homebridge**: first the automatic checks, and then [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results. First plugins are very welcome, and nobody expects them to be perfect.
 
 It is good to keep to these checks from the start, also if you never ask for them. They help your plugin to work well on all kinds of Homebridge setups.
 

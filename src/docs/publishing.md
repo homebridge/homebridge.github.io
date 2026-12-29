@@ -24,7 +24,13 @@ A plugin that passes two steps is **Certified by Homebridge**:
 
 From v5.31.1, the Homebridge UI shows this as a shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
 
-You ask for this once. After that, each new stable version is checked by itself. It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
+Is your plugin on npm? Then open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes. When they pass, we read your code, which can take a few days. Then we certify the plugin, or tell you what we would like to see changed first. You only ask once: after that, each new stable version is checked by itself.
+
+Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
+
+### What a plugin has to do
+
+It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. In summary, a plugin must:
 
 - Be a [platform plugin](api/platform-plugins)
 - Be published to npm as a normal version and not a beta, with a licence, a `homepage`, a `bugs.url` and more keywords than only `homebridge-plugin`
@@ -53,7 +59,7 @@ This replaces the **Verified By Homebridge** program, where a person reviewed a 
 
 Some plugins are published under the `@homebridge-plugins/` npm scope — for example `@homebridge-plugins/homebridge-example` rather than `homebridge-example`.
 
-This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A co-maintained plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. We used to call these scoped plugins. They go through the same checks as all others, so they can also be certified.
+This exists to solve a real problem: when a maintainer disappears, a plugin gets forked several times over and users cannot tell which fork to install. A co-maintained plugin lives in the Homebridge Plugins GitHub organisation, and while its original maintainer continues to run it, the Homebridge team can hand maintenance on if they become unavailable. We used to call these scoped plugins. They go through the same two steps as all others to be certified.
 
 Only a Homebridge collaborator can publish the first release under the scope, so this is not something to set up yourself — it is arranged with the Homebridge team. See [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) for the full explanation and the list of plugins that have moved.
 
