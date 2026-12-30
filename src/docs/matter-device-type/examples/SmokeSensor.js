@@ -38,7 +38,7 @@ class ExampleSmokeAlarmPlatform {
               batteryAlert: 0, // normal
             },
             powerSource: {
-              status: 0,
+              status: 1, // active
               order: 0,
               description: 'Battery',
               batPercentRemaining: 200, // half-percent steps - 200 means 100%
