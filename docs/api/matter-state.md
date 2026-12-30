@@ -129,6 +129,10 @@ Sending a plain `0`–`100` percentage is not rejected — the controller simply
 
 > Requires Homebridge v2.3.0 or later for anything other than a robot vacuum. Before that, `PowerSource` was only composed for `RoboticVacuumCleaner` and was silently dropped for every other device type — no warning, the battery simply never appeared on the controller.
 
+**Some device types require a power source.** A [smoke alarm](matter-device-type/SmokeSensor) is one: without `powerSource`, a device type warning is logged at every start.
+
+**Adding a battery to an accessory your users already have takes two starts.** See [changing an accessory that stays](api/matter-platform-methods#apimatterunregisterplatformaccessories).
+
 ## Stateless buttons
 
 ### API.matter.switch

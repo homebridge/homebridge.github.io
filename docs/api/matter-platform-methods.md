@@ -187,7 +187,8 @@ await api.matter.unregisterPlatformAccessories('homebridge-example', 'ExamplePla
 **Only unregister an accessory that is gone for good.** Unregistering erases what the bridge stored for it. From Homebridge v2.5.1, that includes its Matter identity. If you register the same `UUID` again later, a controller sees a brand new device, and it may lose its room, name and automations.
 
 - To change the name or device information of an accessory that stays, use [`updatePlatformAccessories()`](api/matter-platform-methods#apimatterupdateplatformaccessories).
-- To change its structure (device type, parts, clusters), register it with the new structure at the next start, **without** unregistering it. Homebridge rebuilds it and keeps its identity. While Homebridge is running, registering the same `UUID` a second time is refused.
+- To change its structure (device type, parts, features, or a new cluster with handlers), register it with the new structure at the next start, **without** unregistering it. Homebridge rebuilds it and keeps its identity. While Homebridge is running, registering the same `UUID` a second time is refused.
+- To add a cluster that only has state, such as `powerSource`, do the same, but it takes **two** starts to appear. At the first start Homebridge keeps the accessory as it was in the cache, and logs `the device type has no powerSource cluster, so its state was left out`. The new cluster is saved, and is there from the second start. The accessory keeps its identity.
 - For an accessory that [gets its own bridge](api/matter-platform-methods#accessories-that-get-their-own-bridge), such as a robot vacuum, unregistering also stops its Matter server and **deletes its pairing**. Registering it again later makes a new device that the user has to pair again.
 
 ### API.matter.updatePlatformAccessories
