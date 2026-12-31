@@ -18,6 +18,7 @@ const sitemap = [
   `${baseUrl}/api/accessory-plugins`,
   `${baseUrl}/api/platform-plugins`,
   `${baseUrl}/api/best-practices`,
+  `${baseUrl}/api/common-findings`,
   `${baseUrl}/api/hap`,
   `${baseUrl}/api/hap-platform-methods`,
   `${baseUrl}/api/service`,

@@ -42,7 +42,15 @@
         <a
           class="nav-link"
           [routerLink]="['/api']"
-          [class.active]="isSectionActive('/api/reference', '/api/platform-plugins', '/api/best-practices', '/api/log')"
+          [class.active]="
+            isSectionActive(
+              '/api/reference',
+              '/api/platform-plugins',
+              '/api/best-practices',
+              '/api/common-findings',
+              '/api/log'
+            )
+          "
         >
           <span class="theme-icon-holder me-2"><i class="fas fa-gear"></i></span>API Reference
         </a>
@@ -60,6 +68,12 @@
 
       <li class="nav-item">
         <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/api/best-practices']">Best Practices</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/api/common-findings']"
+          >What We Find Most Often</a
+        >
       </li>
 
       <li class="nav-item">
