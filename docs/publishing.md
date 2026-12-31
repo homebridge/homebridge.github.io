@@ -26,6 +26,8 @@ From v5.31.1, the Homebridge UI shows this as a green shield, and lists certifie
 
 Is your plugin on npm? Then open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes. When they pass, we read your code, which can take a few days. Then we certify the plugin, or tell you what we would like to see changed first. You only ask once: after that, each new stable version is checked by itself. Until your plugin is certified, its shield is orange: awaiting certification.
 
+Do you want to save a round of changes? Look at [What We Find Most Often](api/common-findings) before you ask.
+
 Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
 ### What a plugin has to do

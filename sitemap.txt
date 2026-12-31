@@ -8,6 +8,7 @@ https://developers.homebridge.io/#/api/reference
 https://developers.homebridge.io/#/api/accessory-plugins
 https://developers.homebridge.io/#/api/platform-plugins
 https://developers.homebridge.io/#/api/best-practices
+https://developers.homebridge.io/#/api/common-findings
 https://developers.homebridge.io/#/api/hap
 https://developers.homebridge.io/#/api/hap-platform-methods
 https://developers.homebridge.io/#/api/service
