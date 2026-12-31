@@ -42,15 +42,7 @@
         <a
           class="nav-link"
           [routerLink]="['/api']"
-          [class.active]="
-            isSectionActive(
-              '/api/reference',
-              '/api/platform-plugins',
-              '/api/best-practices',
-              '/api/common-findings',
-              '/api/log'
-            )
-          "
+          [class.active]="isSectionActive('/api/reference', '/api/platform-plugins', '/api/best-practices', '/api/log')"
         >
           <span class="theme-icon-holder me-2"><i class="fas fa-gear"></i></span>API Reference
         </a>
@@ -71,13 +63,37 @@
       </li>
 
       <li class="nav-item">
-        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/api/common-findings']"
-          >What We Find Most Often</a
+        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/api/log']">Log</a>
+      </li>
+
+      <li class="nav-item section-title mt-3">
+        <a
+          class="nav-link"
+          [routerLink]="['/certification']"
+          [class.active]="
+            isSectionActive('/certification/get-certified', '/certification/checks', '/certification/common-mistakes')
+          "
+        >
+          <span class="theme-icon-holder me-2"><i class="fas fa-shield-halved"></i></span>Plugin Certification
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/certification/get-certified']"
+          >Get Certified</a
         >
       </li>
 
       <li class="nav-item">
-        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/api/log']">Log</a>
+        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/certification/checks']"
+          >Automatic Checks</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link pointer" routerLinkActive="active" [routerLink]="['/certification/common-mistakes']"
+          >Common Mistakes</a
+        >
       </li>
 
       <li class="nav-item section-title mt-3">

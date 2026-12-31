@@ -43,12 +43,13 @@ For the full table of what each combination does, see [Matter Plugins](https://g
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin that passes two steps is **Certified by Homebridge**: first the automatic checks, and then [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results. First plugins are very welcome, and nobody expects them to be perfect.
+A plugin that passes two steps is **Certified by Homebridge**: first the automatic checks, and then [a friendly look at its code](certification/get-certified#a-friendly-look-at-your-code). From v5.31.1, the Homebridge UI shows this to users as a green shield, and lists certified plugins first in its search results. First plugins are very welcome, and nobody expects them to be perfect.
 
 It is good to keep to these checks from the start, also if you never ask for them. They help your plugin to work well on all kinds of Homebridge setups.
 
-- [Publishing Your Plugin](/#/publishing) — what your plugin has to do, in short
-- [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) — the full list of checks, and how to ask for them
+- [Get Certified](certification/get-certified) — how it works, and how to ask for it
+- [Automatic Checks](certification/checks) — the full list of what a plugin has to do
+- [Common Mistakes](certification/common-mistakes) — what we find most often when we read the code
 
 ---
 

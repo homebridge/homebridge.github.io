@@ -56,4 +56,4 @@ Run Homebridge with `-D` while developing so your [debug logging](api/log#debug)
 
 ## Publishing
 
-Publish to npm as normal — see [Publishing Your Plugin](publishing) for what to check before the first release, how to get certified by Homebridge, and how to add donation links.
+Publish to npm as normal — see [Publishing Your Plugin](publishing) for what to check before the first release, and how to add donation links. After that, you can [get certified by Homebridge](certification/get-certified).

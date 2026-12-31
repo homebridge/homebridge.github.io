@@ -1,10 +1,8 @@
-# What We Find Most Often
+# Common Mistakes
 
-Before we certify a plugin, we [read its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). These are the things that we find most often, in many different plugins. The first ones are the most common.
+Before we certify a plugin, we [read its code](certification/get-certified#a-friendly-look-at-your-code). These are the mistakes that we find most often, in many different plugins. The first ones are the most common.
 
-Please look at them before you ask for the certification. It saves you a round of changes.
-
-The [automatic checks](https://github.com/homebridge/plugins/blob/latest/CHECKS.md) are a separate list.
+Please look at them before you ask for the certification. It saves you a round of changes. A script does not find most of these, so they are not in the list of [automatic checks](certification/checks).
 
 ### A command that failed looks as if it worked
 

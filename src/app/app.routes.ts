@@ -65,6 +65,17 @@ export const routes: Routes = [
     pathMatch: 'full',
     redirectTo: 'config-screen/overview',
   },
+  // The certification pages have their own section since 2026-12-31. The old
+  // url is linked from requests and wikis.
+  {
+    path: 'api/common-findings',
+    redirectTo: 'certification/common-mistakes',
+  },
+  {
+    path: 'certification',
+    pathMatch: 'full',
+    redirectTo: 'certification/get-certified',
+  },
   {
     path: 'api',
     loadComponent: () =>

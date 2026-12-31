@@ -17,43 +17,13 @@ Also declare your [transport keywords](/#/#declaring-supported-transports) so th
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin that meets all our requirements is **Certified by Homebridge**. There are two steps:
+When your plugin is on npm, you can ask for it to be **Certified by Homebridge**. There are two steps: automatic checks, and a friendly look at your code. From v5.31.1, the Homebridge UI shows certified plugins with a green shield, and lists them first in its search results. They also become eligible for [donation links](#donation-links).
 
-1. **Automatic checks**, which test if your plugin installs, starts and follows the rules below.
-2. **[A friendly look at your code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code)**, where we read the code for things that a script cannot see.
+- [Get Certified](certification/get-certified): how it works, how to ask for it, and what you get
+- [Automatic Checks](certification/checks): the full list of what a plugin has to do
+- [Common Mistakes](certification/common-mistakes): what we find most often when we read the code
 
-From v5.31.1, the Homebridge UI shows this as a green shield, and lists certified plugins first in its search results. They also become eligible for [donation links](#donation-links).
-
-Is your plugin on npm? Then open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes. When they pass, we read your code, which can take a few days. Then we certify the plugin, or tell you what we would like to see changed first. You only ask once: after that, each new stable version is checked by itself. Until your plugin is certified, its shield is orange: awaiting certification.
-
-Do you want to save a round of changes? Look at [What We Find Most Often](api/common-findings) before you ask.
-
-Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
-
-### What a plugin has to do
-
-It is worth building to these criteria whether or not you ask, because they encode what makes a plugin behave well on other people's systems. The Homebridge UI shows users the same 10 points:
-
-1. **[It installs without problems](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#install)**: without install scripts of its own
-2. **[It supports the current versions of Homebridge and Node.js](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#versions)**: all supported LTS versions of Node.js
-3. **[Homebridge starts and stops normally with it](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#start)**: it is a [platform plugin](api/platform-plugins), and also starts without settings
-4. **[It does not crash when something goes wrong](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#crash)**: for example without internet, or with a wrong setting
-5. **[Its settings are correctly defined](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#settings)**: a valid [config schema](/#/config-screen/schema), with a `pluginAlias` that matches the code and is different from the original plugin, if it is a fork
-6. **[It is careful with passwords and your system](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#safe)**: no passwords or keys in the log, also not with debug on
-7. **[It is free, and its code is public](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#open)**: no licence key, trial or paid version. The source and releases are on GitHub, with a licence
-8. **[Its information is complete](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#details)**: a `homepage`, a `bugs.url`, [transport keywords](/#/#declaring-supported-transports) and more keywords than only `homebridge-plugin`
-9. **[It is kept up to date](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#current)**: not deprecated, and with a new version in the last year
-10. **[Friendly review of the code](https://github.com/homebridge/plugins/blob/latest/CHECKS.md#review)**: we read the code for things that a script cannot see
-
-The links go to the [technical list](https://github.com/homebridge/plugins/blob/latest/CHECKS.md), with every single check.
-
-A plugin has to do all of this to be certified, also the small points, such as a licence or a `homepage`. When a certified plugin no longer does, for example because it had no new version for a year, its shield is orange until that is solved.
-
-Some things need a look from the Homebridge team first, such as writing files outside the Homebridge storage directory — see [API.user.storagePath](api/reference#apiuserstoragepath). A plugin must also not track its users.
-
-See [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) for the full list and for how to ask for the checks.
-
-This replaces the **Verified By Homebridge** program, where a person reviewed a plugin once, and normally only one plugin for each brand was accepted. Now every plugin can be certified, also a fork, and each new version is checked again. See [Why we changed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#why-we-changed).
+It is worth building to these points whether or not you ask, because they help your plugin to work well on other people's systems.
 
 ## Co-maintained with Homebridge
 

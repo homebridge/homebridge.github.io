@@ -2,6 +2,7 @@ import { ViewportScroller } from '@angular/common'
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   inject,
   OnDestroy,
@@ -13,6 +14,10 @@ import { Title } from '@angular/platform-browser'
 import { NavigationEnd, Router } from '@angular/router'
 import { MarkdownComponent } from 'ngx-markdown'
 import { Subscription } from 'rxjs'
+
+// The list of checks is made by a script in the plugins repo, so that page is read from there
+const CHECKS_PAGE = '/certification/checks.md'
+const CHECKS_REPO = 'homebridge/plugins'
 
 @Component({
   selector: 'app-docs',
@@ -28,6 +33,13 @@ export class DocsComponent implements OnInit, OnDestroy {
 
   public readonly page = signal<string>('')
   public readonly notFound = signal(false)
+  public readonly source = computed(() => this.page() === CHECKS_PAGE
+    ? `https://raw.githubusercontent.com/${CHECKS_REPO}/latest/CHECKS.md`
+    : `docs${this.page()}`)
+
+  public readonly githubLink = computed(() => this.page() === CHECKS_PAGE
+    ? `https://github.com/${CHECKS_REPO}/blob/latest/CHECKS.md`
+    : `https://github.com/homebridge/homebridge.github.io/tree/source/src/docs${this.page()}`)
 
   private hash = ''
   private url = ''
@@ -81,6 +93,7 @@ export class DocsComponent implements OnInit, OnDestroy {
     for (const heading of Array.from(headings)) {
       const id = (heading.textContent ?? '')
         .toLowerCase()
+        .replace(/^\d+\. /, '')
         .replace(/ /g, '-')
         .replace(/[^a-z-]/gi, '')
 
