@@ -2,7 +2,7 @@
 
 Before we certify a plugin, we [read its code](certification/get-certified#a-friendly-look-at-your-code). These are the mistakes that we find most often, in many different plugins. The first ones are the most common.
 
-Please look at them before you ask for the certification. It saves you a round of changes. A script does not find most of these, so they are not in the list of [automatic checks](certification/checks).
+Please look at them before you ask for the certification. It saves you a round of changes. A script does not find most of these, so they are not in the list of [automatic checks](certification/checks). For some of them, the result has a question about your code.
 
 ### A command that failed looks as if it worked
 
@@ -77,7 +77,7 @@ const uuid = this.api.hap.uuid.generate(device.serialNumber)
   - Put `try` and `catch` around the code in timers and event handlers.
   - Add an `error` listener to each socket, server and child process.
   - Add `.catch()` to each promise that you do not wait for.
-  - Check each setting before you use it, as it can be missing or have the wrong type.
+  - Check each setting before you use it. It can be missing, have the wrong type, or have a typing mistake, such as port `99999`.
 - **Also:** the log lines in these examples do not use `error.message`, as it [can have a password in it](#a-password-or-key-is-still-in-the-log).
 
 ```js
