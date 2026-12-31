@@ -1,6 +1,6 @@
 # Characteristics
 
-A characteristic is a single value inside a [service](api/service) — the `On` state of a switch, the `Brightness` of a light, the `CurrentTemperature` of a sensor. Each service type lists its required and optional characteristics under [Service Types](service).
+A characteristic is a single value inside a [service](api/service) — the `On` state of a switch, the `Brightness` of a light, the `CurrentTemperature` of a sensor. Each service type lists its required and optional characteristics under [HAP Service Types](service).
 
 ## Reacting to the Home app
 
@@ -130,7 +130,7 @@ Narrow the range to what the device really supports rather than widening it: Hom
 
 > Characteristic.props: CharacteristicProps
 
-The characteristic's current properties, including its `format`, `unit` and permissions. Each characteristic's own page under [Service Types](service) lists its default values.
+The characteristic's current properties, including its `format`, `unit` and permissions. Each characteristic's own page under [HAP Service Types](service) lists its default values.
 
 Two notes on units:
 

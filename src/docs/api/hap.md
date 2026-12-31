@@ -14,8 +14,8 @@ This section covers everything HAP-specific:
 
 - [Platform Methods](api/hap-platform-methods) — publishing and managing accessories from a [platform plugin](api/platform-plugins)
 - [Accessory Plugins](api/accessory-plugins) — the older, HAP-only plugin style
-- [Service](api/service) and [Characteristics](api/characteristics) — working with the values HomeKit sees
-- [Service Types](service) — every service Homebridge supports, with its characteristics
+- [Services](api/service) and [Characteristics](api/characteristics) — working with the values HomeKit sees
+- [HAP Service Types](service) — every service Homebridge supports, with its characteristics
 - [Categories](categories) — the icon a HAP accessory gets in the Home app
 
 ## The `api.hap` object
@@ -32,7 +32,7 @@ The constructors for every service type, used when adding a service to an access
 const service = accessory.addService(this.api.hap.Service.Lightbulb)
 ```
 
-See [Service Types](service) for the full list.
+See [HAP Service Types](service) for the full list.
 
 ### API.hap.Characteristic
 

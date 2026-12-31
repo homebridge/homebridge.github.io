@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { FormsModule } from '@angular/forms'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
@@ -8,6 +8,7 @@ import { HapService } from '../hap.service'
 import { MatterService } from '../matter.service'
 import { SearchComponent } from '../search/search.component'
 import { SidebarService } from '../sidebar.service'
+import { MENU, MenuSection } from './sidebar-menu'
 
 @Component({
   selector: 'app-sidebar',
@@ -27,31 +28,70 @@ export class SidebarComponent {
   sidebarService = inject(SidebarService)
   router = inject(Router)
 
-  // The current url as a signal, so the section highlighting below re-runs
-  // on every navigation - a plain read of router.url would go stale under
+  // The current url as a signal, so the open section below follows every
+  // navigation - a plain read of router.url would go stale under
   // OnPush change detection.
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       map(() => this.router.url),
     ),
-    { initialValue: this.router.url },
+    // The router says '/' until the first page is there
+    {
+      initialValue: this.router.navigated ? this.router.url : '',
+    },
   )
 
-  /**
-   * Whether the open page belongs to the given paths, for lighting up a
-   * section title. routerLinkActive cannot do this: a section's pages are not
-   * all under the title's own link (Categories lives at /categories but
-   * belongs to the HAP section), and prefix matching on /api would light
-   * API Reference up for every /api page.
-   */
-  isSectionActive(...paths: string[]): boolean {
-    const url = this.currentUrl()
-    return paths.some(
-      path =>
-        url === path
-        || url.startsWith(`${path}/`)
-        || url.startsWith(`${path}#`),
-    )
+  public readonly sections = computed<MenuSection[]>(() => {
+    const generated = {
+      services: this.hapService.services().map(service => ({
+        label: service.displayName,
+        link: `/service/${service.name}`,
+      })),
+      deviceTypes: this.matterService.deviceTypes().map(deviceType => ({
+        label: deviceType.name,
+        link: `/matter-device-type/${deviceType.name}`,
+      })),
+    }
+    return MENU.map(section => ({
+      ...section,
+      items: typeof section.items === 'string'
+        ? generated[section.items]
+        : section.items,
+    }))
+  })
+
+  /** The section of the open page. */
+  public readonly activeSection = computed(() => {
+    const page = this.currentUrl().replace(/(?:#|%23|\?).*/, '')
+    return this.sections().find(section => section.items.some(({ link }) => link === page))
+  })
+
+  // By title. More than one section can be open
+  private readonly openSections = signal<ReadonlySet<string>>(new Set())
+
+  constructor() {
+    // Opens the section of each page that is visited, also from the search or a link in the text
+    effect(() => {
+      this.currentUrl()
+      const active = this.activeSection()
+      if (active) {
+        this.openSections.update(open => new Set(open).add(active.title))
+      }
+    })
+  }
+
+  isOpen({ title }: MenuSection): boolean {
+    return this.openSections().has(title)
+  }
+
+  toggle({ title }: MenuSection): void {
+    this.openSections.update((open) => {
+      const sections = new Set(open)
+      if (!sections.delete(title)) {
+        sections.add(title)
+      }
+      return sections
+    })
   }
 }

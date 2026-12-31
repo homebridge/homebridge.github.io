@@ -1,6 +1,6 @@
 # Custom Services & Characteristics
 
-Every service and characteristic is identified by a UUID. Apple defines the standard set — `Switch`, `On`, `CurrentTemperature` and the rest, listed under [Service Types](service) — but HAP itself does not care whether a UUID is one of Apple's. A plugin can publish services and characteristics with UUIDs of its own invention, and controllers that recognise them will show them.
+Every service and characteristic is identified by a UUID. Apple defines the standard set — `Switch`, `On`, `CurrentTemperature` and the rest, listed under [HAP Service Types](service) — but HAP itself does not care whether a UUID is one of Apple's. A plugin can publish services and characteristics with UUIDs of its own invention, and controllers that recognise them will show them.
 
 That last part is the honest limitation, so it comes first:
 
