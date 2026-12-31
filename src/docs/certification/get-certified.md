@@ -12,7 +12,7 @@ You only do this once, and only the developer of a plugin can do it. Your plugin
 
 1. Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request.
 2. The [automatic checks](certification/checks) start by themselves. The result is posted on your request after a few minutes.
-3. If something must be fixed, the result says what. All points count, also the small ones. Publish a new version to npm, and then comment `/check` on a line by itself on your request.
+3. If something must be fixed, the result says what. All points count, also the small ones. Publish a new version to npm, and then comment `/check` on a line by itself on your request. The result can also have a question about your code. That does not stop the certification.
 4. When the plugin passes the checks, we take [a friendly look at your code](#a-friendly-look-at-your-code), and answer on your request. This can take a few days. If all is well, the plugin is certified and the request is closed. If not, we tell you what we would like to see changed first. Publish a new version, and comment `/check` again.
 
 From your request on, your plugin has an orange shield in the Homebridge UI. It becomes green when the plugin is certified.
