@@ -4,11 +4,13 @@ https://developers.homebridge.io/#/getting-started
 https://developers.homebridge.io/#/hap-vs-matter
 https://developers.homebridge.io/#/publishing
 https://developers.homebridge.io/#/external-links
+https://developers.homebridge.io/#/certification/get-certified
+https://developers.homebridge.io/#/certification/checks
+https://developers.homebridge.io/#/certification/common-mistakes
 https://developers.homebridge.io/#/api/reference
 https://developers.homebridge.io/#/api/accessory-plugins
 https://developers.homebridge.io/#/api/platform-plugins
 https://developers.homebridge.io/#/api/best-practices
-https://developers.homebridge.io/#/api/common-findings
 https://developers.homebridge.io/#/api/hap
 https://developers.homebridge.io/#/api/hap-platform-methods
 https://developers.homebridge.io/#/api/service

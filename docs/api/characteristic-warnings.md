@@ -27,7 +27,7 @@ An invalid value was set. Homebridge corrects the value and carries on, so the a
 
 Common causes:
 
-- A number outside the characteristic's range. Each characteristic's page under [Service Types](service) lists its valid range, and [setProps](api/characteristics#characteristicsetprops) can narrow it to what your device supports.
+- A number outside the characteristic's range. Each characteristic's page under [HAP Service Types](service) lists its valid range, and [setProps](api/characteristics#characteristicsetprops) can narrow it to what your device supports.
 - `null` or `undefined` where the characteristic does not allow it — usually a device reading that had not arrived yet. Skip the update instead of sending an empty value.
 - A value of the wrong type, such as a numeric string where a number is expected.
 - Setting a characteristic the service does not declare. [getCharacteristic](api/service#servicegetcharacteristic) adds an optional characteristic silently, but anything outside the required and optional lists warns — normally a sign the service type is the wrong one for the device.

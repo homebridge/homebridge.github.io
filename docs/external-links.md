@@ -35,7 +35,7 @@ Everything useful that lives outside this site.
 
 ## Publishing and the plugin programmes
 
-- [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) — the automatic checks and the friendly look at your code: what we look at, and how to ask for it. See [Publishing](publishing).
+- [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) — what the shield means for users, and which plugins have it. For your own plugin, see [Get Certified](certification/get-certified).
 - [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) — the `@homebridge-plugins/` npm scope and why plugins move to it.
 - [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins) — what happens to a plugin whose maintainer steps away.
 - [Donation Links](https://github.com/homebridge/homebridge/wiki/Donation-Links) — the `funding` field that puts a Donate button on your plugin tile.

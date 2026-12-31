@@ -1,6 +1,6 @@
 # Device Guides (Matter)
 
-The generated [Device Types](matter-device-type) pages list every device type and the clusters each one carries. This page adds what those lists cannot: the per-family behaviour that is not obvious from the cluster names — which handler each command calls, the value scales, and the quirks that cost people time.
+The generated [Matter Device Types](matter-device-type) pages list every device type and the clusters each one carries. This page adds what those lists cannot: the per-family behaviour that is not obvious from the cluster names — which handler each command calls, the value scales, and the quirks that cost people time.
 
 Each family links to the matching guide in the [homebridge-matter wiki](https://github.com/homebridge-plugins/homebridge-matter/wiki), which has complete worked examples for every device type — that plugin is the reference implementation for Matter in Homebridge.
 

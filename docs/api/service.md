@@ -1,8 +1,8 @@
-# Service
+# Services
 
 A service is one capability of a HAP accessory — a lightbulb, a switch, a temperature sensor. The values inside it are its [characteristics](api/characteristics).
 
-Services are added to an accessory with [PlatformAccessory.addService](api/hap-platform-methods#platformaccessoryaddservice), and every service type Homebridge supports is listed under [Service Types](service), with the characteristics each one takes.
+Services are added to an accessory with [PlatformAccessory.addService](api/hap-platform-methods#platformaccessoryaddservice), and every service type Homebridge supports is listed under [HAP Service Types](service), with the characteristics each one takes.
 
 ## Working with characteristics
 

@@ -79,7 +79,7 @@ From Homebridge v2.5.1:
 
 The device types Homebridge supports, by friendly name — `OnOffLight`, `DimmableLight`, `ColorTemperatureLight`, `Thermostat`, `ContactSensor`, `WaterValve` and more. One of these goes in an accessory's `deviceType`.
 
-See [Device Types](matter-device-type) for the full list - every device type has its own page, with the clusters each one supports.
+See [Matter Device Types](matter-device-type) for the full list - every device type has its own page, with the clusters each one supports.
 
 Matter defines many more device types than Homebridge currently exposes. The list is deliberately limited to those the Home app understands, since a device type a controller does not recognise produces an accessory that never appears.
 
