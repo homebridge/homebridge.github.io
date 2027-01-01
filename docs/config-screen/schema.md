@@ -32,11 +32,11 @@ Plugin authors should publish a `config.schema.json` file in the root of their n
 
 Looking for complete, real-world schemas? See [Schema Examples](/#/config-screen/schema-examples).
 
-### Form Generator Playground
+## Form Generator Playground
 
 The forms are generated using [ng-formworks](https://github.com/zahmo/ng-formworks), the maintained fork of Angular JSON Schema Form. You can test your schema and form layout in its [demonstration playground](https://zahmo.github.io/ng-formworks/) — choose the **bootstrap-5** framework to match what the Homebridge UI renders.
 
-### Basic Structure
+## Basic Structure
 
 ```json
 {
@@ -68,7 +68,7 @@ The forms are generated using [ng-formworks](https://github.com/zahmo/ng-formwor
 
 _You do not need to include the `platform` or `accessory` attribute in your `schema` object. This will be automatically added based on the `pluginType`._
 
-### Default Values
+## Default Values
 
 Setting default values is a great way to ensure your users get up and running as smoothly as possible - to do this just add the `default` attribute with the desired value:
 
@@ -91,7 +91,7 @@ Setting default values is a great way to ensure your users get up and running as
 }
 ```
 
-### Placeholder Values
+## Placeholder Values
 
 Placeholder values should be used for optional fields that have a default value defined in your plugins code. The placeholder value will not be saved to the `config.json` unless modified by the user.
 
@@ -113,9 +113,9 @@ Placeholder values should be used for optional fields that have a default value 
 }
 ```
 
-### Element Types
+## Element Types
 
-#### Checkboxes
+### Checkboxes
 
 Checkboxes return `true` or `false` and can be implemented using the JSON Schema `boolean` type.
 
@@ -176,7 +176,7 @@ Checkboxes can also build a string of arrays from a pre-defined list. The below 
 }
 ```
 
-### Arrays
+## Arrays
 
 Arrays of any size are supported using the JSON Schema `array` type. Arrays of objects are also supported, see the complex example below.
 
@@ -200,7 +200,7 @@ Arrays of any size are supported using the JSON Schema `array` type. Arrays of o
 }
 ```
 
-#### Empty Arrays Show A Blank First Row
+### Empty Arrays Show A Blank First Row
 
 From Homebridge UI v5.31.0, an array with no entries shows only its add button. An array with `minItems` still starts with that many items.
 
@@ -216,7 +216,7 @@ There are two reliable ways to avoid this on those versions:
 
 Also note: marking the **array itself** as `required` forces the form to demand at least one real entry (it behaves as `minItems: 1`), so only do that when an empty array is genuinely invalid for your plugin.
 
-### Dropdown Select Boxes
+## Dropdown Select Boxes
 
 Dropdown select boxes can be implemented using the JSON Schema `oneOf` attribute.
 
@@ -243,7 +243,7 @@ Dropdown select boxes can be implemented using the JSON Schema `oneOf` attribute
 }
 ```
 
-#### The Automatic "None" Option
+### The Automatic "None" Option
 
 The UI adds its own **None** entry to the top of a dropdown — but only when the property is **not** listed in `required`:
 
@@ -252,7 +252,7 @@ The UI adds its own **None** entry to the top of a dropdown — but only when th
 
 This automatic entry is different from offering a literal choice named "None" yourself, as the example above does with `{"title": "None", "enum": ["none"]}`. That is a real value — the string `"none"` is saved to the config — which is the right approach when the property is required but "off" is a valid choice your plugin understands.
 
-### Typeahead Data Lists
+## Typeahead Data Lists
 
 Data-lists suggest values to the user in a similar way to drop down boxes, but still allowing the user to enter their own value if they like.
 
@@ -283,7 +283,7 @@ Data-lists suggest values to the user in a similar way to drop down boxes, but s
 }
 ```
 
-#### Choosing A Different Widget
+### Choosing A Different Widget
 
 The input each property gets is chosen automatically from its `type` and `format`, but you can override it with the `widget` attribute:
 
@@ -306,7 +306,7 @@ The input each property gets is chosen automatically from its `type` and `format
 
 Useful widget names include `textarea`, `password`, `hidden`, `datetime-local`, `date`, `time`, `color`, `range`, `radios` and `select`. The optional `x-inputAttributes` object sets extra HTML attributes on the rendered input — in the example above, `step: 1` gives the date-time picker second-level precision.
 
-### Help Text
+## Help Text
 
 Help text can be added below each input using the `description` attribute.
 
@@ -328,9 +328,9 @@ Help text can be added below each input using the `description` attribute.
 }
 ```
 
-### Validators
+## Validators
 
-#### String Length
+### String Length
 
 The min and max string length can be set using the `minLength` and `maxLength` JSON Schema attributes. Both are optional.
 
@@ -352,7 +352,7 @@ The min and max string length can be set using the `minLength` and `maxLength` J
 }
 ```
 
-#### Number Range
+### Number Range
 
 Numeric input can be validated using the `minimum` and `maximum` JSON Schema attributes. Providing both a min and max value will display a range slider to the user.
 
@@ -374,7 +374,7 @@ Numeric input can be validated using the `minimum` and `maximum` JSON Schema att
 }
 ```
 
-#### Pattern
+### Pattern
 
 You can validate the user's input using a regex in the JSON Schema `pattern` attribute.
 
@@ -395,7 +395,7 @@ You can validate the user's input using a regex in the JSON Schema `pattern` att
 }
 ```
 
-#### Format
+### Format
 
 You can also use the built-in `format` types to validate the data:
 
@@ -436,7 +436,7 @@ Example:
 }
 ```
 
-### Conditional Display
+## Conditional Display
 
 You can set rules for when a field should be displayed or hidden. For example, you might only show some fields, based on the value of another.
 
@@ -484,7 +484,7 @@ Full Example:
 }
 ```
 
-### Header and Footer Display
+## Header and Footer Display
 
 Plugin authors can display additional content in the user interface above and below the config form using the `headerDisplay` and `footerDisplay` attributes. These displays support markdown and plain text.
 
@@ -496,7 +496,7 @@ Things to keep in mind when creating displays:
 - Absolutely no HTML tags. GitHub flavoured markdown supports some HTML tags such as `a` and `img`. We do not, these tags will not be rendered in the interface.
 - Custom JavaScript is not supported anywhere.
 
-### Translated Schemas
+## Translated Schemas
 
 You can ship translated versions of your whole schema, and the UI will serve the one matching the user's interface language.
 
@@ -514,7 +514,7 @@ Then publish translated schema files in that directory, named `config.schema.<la
 
 [homebridge-dummy](https://github.com/mpatfield/homebridge-dummy) uses this — it generates the translated schema files from a template at build time, which keeps the translations in one place.
 
-### Dynamic Schemas
+## Dynamic Schemas
 
 A plugin can replace its shipped schema with one it generates at runtime — useful when the choices you want to offer are only known after connecting to an account or discovering devices, for example a dropdown listing the user's actual devices.
 
@@ -536,9 +536,9 @@ Things to keep in mind:
 - If the generated file is missing or unreadable, the UI falls back to the shipped schema — so the shipped schema should stand on its own for a first run.
 - The version is part of the filename. When a plugin update changes the shape of the generated schema, bump `dynamicSchemaVersion` so stale files written by older versions are ignored rather than served.
 
-### Limitations and Workarounds
+## Limitations and Workarounds
 
-#### User-Defined Keys
+### User-Defined Keys
 
 A small number of existing plugin configs may not work with the automatically generated forms. Specifically, the JSON Schema `patternProperties` attribute is not supported. The `patternProperties` attribute would be used when the plugin requires user-defined keys. Since this is not supported plugin authors should swap such config blocks to use `arrays` instead.
 
@@ -614,6 +614,6 @@ const users = {}
 config.users.forEach(x => users[x.key] = x.value)
 ```
 
-### Advanced Requirements
+## Advanced Requirements
 
 If you have more complex requirements than what the standard `config.schema.json` syntax can support; for example, an OAUTH2 workflow, or exchanging username and password for a token, you can create a fully [custom configuration user interface](/#/config-screen/custom-ui).

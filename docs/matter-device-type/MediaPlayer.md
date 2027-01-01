@@ -10,7 +10,7 @@ It carries three clusters:
 
 **Volume and mute are not here.** In Matter they live on a separate [Speaker](matter-device-type/Speaker) endpoint. To give a player a volume control, make the accessory a [BridgedNode](matter-device-type/BridgedNode) with the player and a speaker as its parts.
 
-#### Playback
+### Playback
 
 `mediaPlayback.currentState` is the playback state: `0` playing, `1` paused, `2` not playing and `3` buffering, on `api.matter.types.MediaPlayback.PlaybackState`.
 
@@ -26,7 +26,7 @@ await api.matter.updateAccessoryState(uuid, api.matter.clusterNames.MediaPlaybac
 })
 ```
 
-#### Remote-control keys
+### Remote-control keys
 
 Key presses arrive as `keypadInput.sendKey`, with the key in `keyCode`. The codes are the HDMI-CEC ones, on `api.matter.types.KeypadInput.CecKeyCode`: for example `0` Select, `1` to `4` Up, Down, Left and Right, `9` Root menu, `13` Exit, `68` Play, `70` Pause and `69` Stop.
 

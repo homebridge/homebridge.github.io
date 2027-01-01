@@ -1,6 +1,6 @@
 # LOG Reference
 
-### Info
+## Info
 
 > log(message: string, ...parameters: any[])
 
@@ -14,7 +14,7 @@ Basic logging
   this.log.info('Setting switch state to:', value);
 ```
 
-### Success
+## Success
 
 > log.success(message: string, ...parameters: any[])
 
@@ -25,7 +25,7 @@ Messages are highlighted in green
   this.log.success(`Discovery finished, found ${this.receiverCount} Yamaha AVR's and creating ${this.receivers.length} HomeKit accessories.`);
 ```
 
-### Warn
+## Warn
 
 > log.warn(message: string, ...parameters: any[])
 
@@ -35,7 +35,7 @@ Messages are highlighted in yellow, and with the console error logger
   this.log.warn(`Zone controller for ${zoneName} already exists`);
 ```
 
-### Error
+## Error
 
 > log.error(message: string, ...parameters: any[])
 
@@ -45,7 +45,7 @@ Messages are highlighted in red, and with the console error logger
   this.log.error(`Error getting system config for ${service.name}:`, error);
 ```
 
-### Debug
+## Debug
 
 > log.debug(message: string, ...parameters: any[])
 

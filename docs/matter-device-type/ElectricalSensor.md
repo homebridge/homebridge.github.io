@@ -13,7 +13,7 @@ await api.matter.updateAccessoryState(uuid, api.matter.clusterNames.ElectricalPo
 
 `powerMode`, `numberOfMeasurementTypes` and `accuracy` are mandatory in the Matter specification, but Homebridge synthesises sensible defaults from the attributes you declare, so they can be left out.
 
-#### How Apple Home shows the energy device types
+### How Apple Home shows the energy device types
 
 From a user's test on Homebridge v2.5.0 with iOS 27.2, on a child bridge:
 

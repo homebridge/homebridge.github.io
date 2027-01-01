@@ -6,7 +6,7 @@ Complete `config.schema.json` files, from minimal to fully featured. The file fo
 - [Complex Example](#complex-example)
 - [Plugins Using This](#plugins-using-this)
 
-### Simple Example
+## Simple Example
 
 This example shows the simplest `config.schema.json` example.
 
@@ -28,7 +28,7 @@ This example shows the simplest `config.schema.json` example.
 }
 ```
 
-### Complex Example
+## Complex Example
 
 This example shows the config schema for [Sunoo/homebridge-camera-ffmpeg](https://github.com/Sunoo/homebridge-camera-ffmpeg). The user interface will allow users to add to the array of cameras, and includes a custom layout:
 
@@ -250,7 +250,7 @@ This example shows the config schema for [Sunoo/homebridge-camera-ffmpeg](https:
 }
 ```
 
-### Plugins Using This
+## Plugins Using This
 
 Looking at examples of existing schemas is a great way to learn.
 

@@ -4,7 +4,7 @@ _Requires Homebridge v2.5.0 or later._
 
 ⚠️ **How Apple Home presents this device type is not yet known.** A controller that does not support it shows the accessory as unsupported. Test it in the Home app before you replace a heating-only [Thermostat](matter-device-type/Thermostat) that already works for your users.
 
-#### What you must declare
+### What you must declare
 
 Declare all of these. matter.js refuses the accessory without `controlSequenceOfOperation`, `systemMode`, `supportedModes` or `boostState`. The rest have defaults, but not useful ones: no water temperature, a 20 °C target, mode `0` and no heater types.
 
@@ -14,7 +14,7 @@ Declare all of these. matter.js refuses the accessory without `controlSequenceOf
 
 The water heater tags are `0x4000` Off, `0x4001` Manual and `0x4002` Timed. Each mode needs at least one tag, and the list must have one mode tagged Off and one tagged Manual. A mode with the Off, Manual or Timed tag must have no other tag. The tags shared by every mode cluster (`0` Auto, `4` LowEnergy, `5` Vacation and so on) work too, on a mode of their own.
 
-#### Handlers
+### Handlers
 
 - `thermostat.systemModeChange` and `thermostat.occupiedHeatingSetpointChange`, exactly as on [Thermostat](matter-device-type/Thermostat).
 - `waterHeaterMode.changeToMode`, with the requested mode as `newMode`.

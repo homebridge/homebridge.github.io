@@ -2,11 +2,11 @@ A speaker's volume and mute. In Matter these are their own endpoint, which is wh
 
 ⚠️ **Apple Home does not support this device type yet**, so an accessory using it does not appear there. Use it when building for Google Home or Alexa.
 
-#### OnOff is mute
+### OnOff is mute
 
 **On this device type `onOff` is the mute switch, not power.** `true` means sound is on (not muted), and `false` means muted. So `onOff.on` arrives when the user unmutes, and `onOff.off` when they mute.
 
-#### LevelControl is volume
+### LevelControl is volume
 
 The volume is `levelControl.currentLevel`, and **it runs from 1 to 254, not 0 to 100**, the same as a light's brightness. Convert on the way in and out:
 

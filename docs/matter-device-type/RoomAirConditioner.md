@@ -4,7 +4,7 @@ Homebridge enables **both heating and cooling** on this device type, so a revers
 
 Temperatures are in hundredths of a degree Celsius, and the setpoint and system-mode handlers work exactly as they do on [Thermostat](matter-device-type/Thermostat).
 
-#### Auto mode
+### Auto mode
 
 _Requires Homebridge v2.5.0 or later._
 

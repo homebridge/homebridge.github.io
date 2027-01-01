@@ -2,7 +2,7 @@
 
 These are the methods a platform plugin uses to publish and manage accessories over HAP. Registering the platform itself is protocol-neutral and covered under [Common](api/reference#apiregisterplatform); for the Matter equivalents of the methods below, see [Platform Methods (Matter)](api/matter-platform-methods).
 
-### API.registerPlatformAccessories
+## API.registerPlatformAccessories
 
 > API.registerPlatformAccessories(pluginIdentifier: string, platformName: string, accessories: PlatformAccessory[]): void
 
@@ -47,7 +47,7 @@ An accessory that cannot go on the bridge is not registered, and the rest of the
 - An accessory with the same `UUID` as one already registered is skipped with a warning.
 - From Homebridge v2.5.1, an accessory the bridge itself refuses is logged as an error and left out of the cache, instead of throwing back into your plugin. This happens for the 150th accessory added to one bridge (a bridge holds 149, which with the bridge itself is HomeKit's limit of 150), and for an accessory that was already published on its own. The log suggests running the plugin as a [child bridge](https://github.com/homebridge/homebridge/wiki/Child-Bridges) when the bridge is full.
 
-### API.unregisterPlatformAccessories
+## API.unregisterPlatformAccessories
 
 > API.unregisterPlatformAccessories(pluginIdentifier: string, platformName: string, accessories: PlatformAccessory[]): void
 
@@ -81,7 +81,7 @@ class ExamplePlatformPlugin {
 }
 ```
 
-### API.updatePlatformAccessories
+## API.updatePlatformAccessories
 
 > API.updatePlatformAccessories(accessories: PlatformAccessory[]): void
 
@@ -92,7 +92,7 @@ accessory.context.firmware = device.firmwareVersion
 api.updatePlatformAccessories([accessory])
 ```
 
-### API.publishExternalAccessories
+## API.publishExternalAccessories
 
 > API.publishExternalAccessories(pluginIdentifier: string, accessories: PlatformAccessory[]): void
 

@@ -17,7 +17,7 @@ This section covers everything Matter-specific:
 - [Matter Device Types](matter-device-type) — every device type Homebridge supports, with its clusters
 - [Clusters](api/matter-clusters) — every cluster, and which device types use it
 
-### Coming from HAP
+## Coming from HAP
 
 The concepts line up closely, so most of what you know transfers:
 
