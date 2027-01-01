@@ -1,16 +1,12 @@
 @if (!notFound()) {
-  <div>
-    <article #markdownOutput class="docs-article">
-      <markdown [src]="source()" (load)="onLoad($event)" (error)="onError()" />
-    </article>
-    <div class="w-100 text-center">
-      <a [href]="githubLink()">Edit on GitHub</a>
-    </div>
-  </div>
+  <article #markdownOutput class="page" [class.page-home]="page() === '/home.md'">
+    <markdown [src]="source()" (load)="onLoad($event)" (error)="onError()" />
+  </article>
+  <p class="page-edit">
+    <a [href]="githubLink()"><i class="fas fa-pen"></i> Edit on GitHub</a>
+  </p>
 } @else {
-  <div class="text-center">
-    <article #markdownOutput class="docs-article mt-5">
-      <h3>Page Not Found</h3>
-    </article>
-  </div>
+  <article class="page">
+    <h1>Page Not Found</h1>
+  </article>
 }

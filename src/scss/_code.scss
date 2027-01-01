@@ -1,0 +1,80 @@
+// Code in a sentence, code blocks, and the colours that Prism's classes get
+
+code {
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
+  background: var(--code-bg);
+  overflow-wrap: break-word;
+}
+
+a > code {
+  color: inherit;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  tab-size: 2;
+
+  code {
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+.token {
+  &.comment,
+  &.prolog,
+  &.doctype,
+  &.cdata {
+    color: var(--code-comment);
+  }
+
+  &.keyword,
+  &.atrule,
+  &.important {
+    color: var(--code-keyword);
+  }
+
+  &.string,
+  &.char,
+  &.attr-value,
+  &.regex,
+  &.template-string {
+    color: var(--code-string);
+  }
+
+  &.function,
+  &.selector {
+    color: var(--code-function);
+  }
+
+  &.number,
+  &.boolean,
+  &.constant {
+    color: var(--code-number);
+  }
+
+  &.class-name,
+  &.builtin {
+    color: var(--code-class);
+  }
+
+  &.property,
+  &.tag,
+  &.attr-name,
+  &.variable {
+    color: var(--code-property);
+  }
+}

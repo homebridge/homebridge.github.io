@@ -1,0 +1,17 @@
+@if (items().length >= 3) {
+  <nav aria-labelledby="page-toc-title">
+    <p id="page-toc-title">On this page</p>
+    <ul>
+      @for (item of items(); track $index) {
+        <li [class.nested]="item.nested">
+          <a
+            [href]="item.href"
+            [attr.aria-current]="$index === active() ? 'location' : null"
+            (click)="item.heading.scrollIntoView()"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+}

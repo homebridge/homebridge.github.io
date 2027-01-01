@@ -26,7 +26,7 @@ bootstrapApplication(AppComponent, {
     // withInMemoryScrolling has no scrollOffset option; setting it on the
     // ViewportScroller is the standalone equivalent of the old RouterModule
     // scrollOffset, keeping anchor scrolls clear of the fixed header.
-    provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, 75])),
+    provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, 80])),
     provideMarkdown({
       loader: HttpClient,
       markedOptions: {

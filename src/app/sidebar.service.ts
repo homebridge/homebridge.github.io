@@ -1,27 +1,24 @@
 import { Injectable, signal } from '@angular/core'
 
 /**
- * Holds the open/closed state of the sidebar. The toggler button in the header
- * (app component) and the sidebar itself both bind to this, and it follows the
- * same rule as the CSS: open by default on xl screens, closed below that.
+ * Whether the menu is open on a small screen. On a wide screen the menu is
+ * always there, which the css does by itself. The button in the header and the
+ * menu both use this.
  */
 @Injectable({ providedIn: 'root' })
 export class SidebarService {
-  private static readonly XL_BREAKPOINT = 1200
+  public readonly open = signal(false)
 
-  public readonly visible = signal(window.innerWidth >= SidebarService.XL_BREAKPOINT)
-
-  toggle() {
-    this.visible.update(visible => !visible)
+  constructor() {
+    // The same width as in the scss of the app and the sidebar
+    window.matchMedia('(min-width: 992px)').addEventListener('change', () => this.close())
   }
 
-  matchWindowSize() {
-    this.visible.set(window.innerWidth >= SidebarService.XL_BREAKPOINT)
+  toggle(): void {
+    this.open.update(open => !open)
   }
 
-  closeOnMobile() {
-    if (window.innerWidth < SidebarService.XL_BREAKPOINT) {
-      this.visible.set(false)
-    }
+  close(): void {
+    this.open.set(false)
   }
 }

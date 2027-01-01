@@ -17,10 +17,31 @@
     <base href="/" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
+    <!-- Light or dark, before anything is drawn, so that a dark page does not flash white. Same rule as ThemeService. -->
+    <script>
+      ;(function () {
+        var theme
+        try {
+          theme = localStorage.getItem('docs-theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-bs-theme', theme)
+      })()
+    </script>
+    <style>
+      html[data-bs-theme='dark'],
+      html[data-bs-theme='dark'] body {
+        background: #15111e;
+        color-scheme: dark;
+      }
+    </style>
+
+    <!-- DIN 2014, the font of homebridge.io. Only for headings. -->
+    <link rel="stylesheet" href="https://use.typekit.net/tqg0jcu.css" />
   </head>
-  <body class="docs-page">
+  <body>
     <app-root></app-root>
   </body>
 </html>

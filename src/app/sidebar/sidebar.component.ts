@@ -1,20 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
-import { FormsModule } from '@angular/forms'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
 import { filter, map } from 'rxjs/operators'
 
 import { HapService } from '../hap.service'
 import { MatterService } from '../matter.service'
-import { SearchComponent } from '../search/search.component'
 import { SidebarService } from '../sidebar.service'
 import { MENU, MenuSection } from './sidebar-menu'
 
 @Component({
   selector: 'app-sidebar',
   imports: [
-    FormsModule,
-    SearchComponent,
     RouterLinkActive,
     RouterLink,
   ],
@@ -27,6 +23,7 @@ export class SidebarComponent {
   matterService = inject(MatterService)
   sidebarService = inject(SidebarService)
   router = inject(Router)
+  private element = inject<ElementRef<HTMLElement>>(ElementRef)
 
   // The current url as a signal, so the open section below follows every
   // navigation - a plain read of router.url would go stale under
@@ -77,6 +74,8 @@ export class SidebarComponent {
       const active = this.activeSection()
       if (active) {
         this.openSections.update(open => new Set(open).add(active.title))
+        // After the group is drawn
+        setTimeout(() => this.showActiveItem())
       }
     })
   }
@@ -93,5 +92,19 @@ export class SidebarComponent {
       }
       return sections
     })
+  }
+
+  /** The lists of services and device types are long, so the open page can be out of view */
+  private showActiveItem(): void {
+    const menu = this.element.nativeElement.querySelector('nav')
+    const item = menu?.querySelector('[aria-current="page"]')
+    if (!menu || !item) {
+      return
+    }
+    const menuBox = menu.getBoundingClientRect()
+    const itemBox = item.getBoundingClientRect()
+    if (itemBox.top < menuBox.top || itemBox.bottom > menuBox.bottom) {
+      menu.scrollTop += itemBox.top - menuBox.top - menuBox.height / 2
+    }
   }
 }

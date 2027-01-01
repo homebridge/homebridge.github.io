@@ -1,0 +1,125 @@
+nav {
+  padding: 1rem 0.75rem 2rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  scrollbar-color: var(--control) transparent;
+  scrollbar-width: thin;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+
+  span {
+    flex: 1;
+  }
+
+  &:hover {
+    background: var(--tint);
+  }
+
+  &.current {
+    color: var(--heading);
+
+    .group-icon {
+      color: var(--link);
+    }
+  }
+}
+
+.group-icon {
+  display: inline-flex;
+  justify-content: center;
+  // Also for the HAP and Matter icons, which have a width of their own
+  flex: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 0.75rem;
+  transition: transform 0.15s;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(90deg);
+  }
+}
+
+ul {
+  margin: 0.125rem 0 0.75rem 1.3125rem;
+  padding: 0 0 0 0.5rem;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+a {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+
+  &:hover {
+    background: var(--tint);
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  &.active {
+    background: var(--tint);
+    color: var(--link);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 991.98px) {
+  nav {
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    z-index: 15;
+    width: min(20rem, 86vw);
+    overscroll-behavior: contain;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s ease-out,
+      visibility 0.2s;
+
+    &.open {
+      visibility: visible;
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 14;
+    width: 100%;
+    border: 0;
+    background: rgb(10 5 25 / 55%);
+  }
+}
+
+@media (min-width: 992px) {
+  nav {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100dvh - var(--header-height));
+  }
+}

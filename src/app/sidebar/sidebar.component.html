@@ -1,47 +1,40 @@
-<div
-  id="docs-sidebar"
-  class="docs-sidebar"
-  [class.sidebar-visible]="sidebarService.visible()"
-  [class.sidebar-hidden]="!sidebarService.visible()"
->
-  <div class="top-search-box d-lg-none p-3">
-    <form class="search-form">
-      <app-search class="w-100" />
-      <i class="fas fa-magnifying-glass search-icon"></i>
-    </form>
-  </div>
-  <nav id="docs-nav" class="docs-nav navbar">
-    @for (section of sections(); track section.title; let i = $index) {
-      <button
-        type="button"
-        class="section-toggle"
-        [class.active]="section === activeSection()"
-        [attr.aria-expanded]="isOpen(section)"
-        [attr.aria-controls]="`docs-section-${i}`"
-        (click)="toggle(section)"
-      >
-        <span class="theme-icon-holder me-2"><i [class]="`fas ${section.icon}`"></i></span>
-        <span class="section-name">{{ section.title }}</span>
-        <i class="fas fa-chevron-right section-arrow" [class.open]="isOpen(section)"></i>
-      </button>
+@if (sidebarService.open()) {
+  <button
+    type="button"
+    class="backdrop"
+    tabindex="-1"
+    aria-label="Close the menu"
+    (click)="sidebarService.close()"
+  ></button>
+}
 
-      <ul
-        class="section-items list-unstyled nav flex-column"
-        [id]="`docs-section-${i}`"
-        [class.d-none]="!isOpen(section)"
-      >
-        @for (item of section.items; track item.link) {
-          <li class="nav-item">
-            <a
-              class="nav-link pointer"
-              routerLinkActive="active"
-              [routerLinkActiveOptions]="{ exact: item.link === '/' }"
-              [routerLink]="item.link"
-              >{{ item.label }}</a
-            >
-          </li>
-        }
-      </ul>
-    }
-  </nav>
-</div>
+<nav id="site-menu" aria-label="Pages" [class.open]="sidebarService.open()">
+  @for (section of sections(); track section.title; let i = $index) {
+    <button
+      type="button"
+      class="group"
+      [class.current]="section === activeSection()"
+      [attr.aria-expanded]="isOpen(section)"
+      [attr.aria-controls]="`menu-group-${i}`"
+      (click)="toggle(section)"
+    >
+      <i [class]="`fas ${section.icon} group-icon`"></i>
+      <span>{{ section.title }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </button>
+
+    <ul [id]="`menu-group-${i}`" [hidden]="!isOpen(section)">
+      @for (item of section.items; track item.link) {
+        <li>
+          <a
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: item.link === '/' }"
+            [routerLink]="item.link"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  }
+</nav>

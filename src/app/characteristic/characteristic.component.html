@@ -1,18 +1,18 @@
 @if (characteristic(); as characteristic) {
-  <article class="docs-article" id="section-1">
-    <header class="docs-header">
+  <article class="page">
+    <header>
       <h1>
         {{ characteristic.displayName }}
       </h1>
-      <p>UUID: {{ characteristic.UUID }}</p>
+      <p class="page-lead">UUID: {{ characteristic.UUID }}</p>
     </header>
 
     <section>
-      <h3>Properties</h3>
-      <table class="table table-striped mt-3">
+      <h2>Properties</h2>
+      <table>
         <tbody>
           <tr>
-            <th scope="row" width="25%">Name</th>
+            <th scope="row">Name</th>
             <td>Characteristic.{{ characteristic.name }}</td>
           </tr>
           <tr>
@@ -61,12 +61,12 @@
 
     @if (characteristic.constValues.length) {
       <section>
-        <h3>Constants</h3>
-        <table class="table table-striped mt-3">
+        <h2>Constants</h2>
+        <table>
           <tbody>
             @for (prop of characteristic.constValues; track prop) {
               <tr>
-                <th scope="row" width="25%">{{ prop.key }}</th>
+                <th scope="row">{{ prop.key }}</th>
                 <td>Characteristic.{{ characteristic.name }}.{{ prop.key }}</td>
                 <td>{{ prop.value }}</td>
               </tr>
@@ -78,7 +78,7 @@
 
     @if (usedBy().length) {
       <section>
-        <h3>Services</h3>
+        <h2>Services</h2>
         <p>
           <em
             >These services use the {{ characteristic.displayName }} as either optional or required characteristics:</em

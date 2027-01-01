@@ -1,8 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   inject,
+  output,
   signal,
+  viewChild,
 } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { Router } from '@angular/router'
@@ -31,6 +34,11 @@ export class SearchComponent {
   private router = inject(Router)
 
   public readonly query = signal<string | null>(null)
+
+  /** The person is ready with the search, also when nothing was chosen */
+  public readonly done = output()
+
+  private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box')
 
   public searchProvider: Observable<SearchResult[]>
     = new Observable((observer: Observer<string | null>) => {
@@ -103,5 +111,10 @@ export class SearchComponent {
   onSelect(event: TypeaheadMatch<SearchResult>) {
     this.router.navigate(event.item.routerLink)
     this.query.set(null)
+    this.done.emit()
+  }
+
+  focus() {
+    this.box().nativeElement.focus()
   }
 }

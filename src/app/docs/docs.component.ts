@@ -15,6 +15,8 @@ import { NavigationEnd, Router } from '@angular/router'
 import { MarkdownComponent } from 'ngx-markdown'
 import { Subscription } from 'rxjs'
 
+import { headingId } from '../heading-id'
+
 // The list of checks is made by a script in the plugins repo, so that page is read from there
 const CHECKS_PAGE = '/certification/checks.md'
 const CHECKS_REPO = 'homebridge/plugins'
@@ -90,12 +92,15 @@ export class DocsComponent implements OnInit, OnDestroy {
     // add anchor links to heading elements
     const headings: HTMLHeadingElement[]
       = output.querySelectorAll('h2,h3,h4,h5,h6') as unknown as HTMLHeadingElement[]
+    const ids = new Set<string>()
     for (const heading of Array.from(headings)) {
-      const id = (heading.textContent ?? '')
-        .toLowerCase()
-        .replace(/^\d+\. /, '')
-        .replace(/ /g, '-')
-        .replace(/[^a-z-]/gi, '')
+      // The first heading with a name keeps the plain address, a second one gets a number
+      const name = headingId(heading)
+      let id = name
+      for (let i = 2; ids.has(id); i += 1) {
+        id = `${name}-${i}`
+      }
+      ids.add(id)
 
       const linkIcon = document.createElement('i')
       linkIcon.classList.add('fa')
@@ -104,6 +109,7 @@ export class DocsComponent implements OnInit, OnDestroy {
 
       const anchorLink = document.createElement('a')
       anchorLink.setAttribute('href', `#${this.url}#${id}`)
+      anchorLink.setAttribute('aria-label', 'Link to this part')
       anchorLink.append(linkIcon)
 
       heading.append(' ')

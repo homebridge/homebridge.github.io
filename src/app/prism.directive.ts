@@ -2,7 +2,11 @@ import { Directive, ElementRef, inject, input, OnChanges } from '@angular/core'
 
 declare let Prism: any
 
-@Directive({ selector: '[appPrism]' })
+@Directive({
+  selector: '[appPrism]',
+  // So that a wide code block can be scrolled with the keyboard. Prism does the same for the ones in markdown
+  host: { tabindex: '0' },
+})
 export class PrismDirective implements OnChanges {
   private el = inject(ElementRef)
 

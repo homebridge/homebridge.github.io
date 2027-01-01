@@ -1,0 +1,185 @@
+// The text of a page: the markdown files, and the pages that are made from the
+// HAP and Matter data.
+
+.page {
+  font-size: 1.0625rem;
+
+  markdown {
+    display: block;
+  }
+
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.625rem);
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 3rem 0 1rem;
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.375rem;
+  }
+
+  h4 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.1875rem;
+  }
+
+  h5,
+  h6 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.0625rem;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 1.125rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+
+    > ul,
+    > ol {
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  li::marker {
+    color: var(--muted);
+  }
+
+  strong {
+    color: var(--heading);
+  }
+
+  // A link inside a sentence is not only a colour
+  p a,
+  li a,
+  td a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  a {
+    overflow-wrap: break-word;
+  }
+
+  hr {
+    margin: 3rem 0;
+    border-top: 1px solid var(--line);
+    opacity: 1;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+
+    &[align='right'] {
+      margin: 0 0 1rem 1.5rem;
+    }
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 4px solid var(--line);
+    color: var(--muted);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // A wide table scrolls by itself, and does not push the page sideways
+  table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 1rem;
+  }
+
+  th,
+  td {
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  thead th {
+    background: var(--surface);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .anchor-link {
+    font-size: 0.7em;
+    opacity: 0;
+  }
+
+  :is(h2, h3, h4, h5, h6):hover .anchor-link,
+  a:focus-visible .anchor-link {
+    opacity: 1;
+  }
+}
+
+.page-lead {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.page-edit {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+// The title of the home page gets the look of the top of homebridge.io
+.page-home markdown > h1:first-child {
+  margin-bottom: 2rem;
+  padding: 2.25rem 1.5rem;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(55% 110% at 62% 0%, rgb(62 122 118 / 90%), transparent),
+    radial-gradient(45% 90% at 12% 100%, #431a55, transparent),
+    radial-gradient(45% 90% at 95% 100%, #2a2466, transparent), var(--night);
+  color: var(--night-text);
+  text-align: center;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1rem;
+    background: url('../assets/images/homebridge-silhouette-round-white.svg') center / contain no-repeat;
+  }
+}
