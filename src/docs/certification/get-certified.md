@@ -29,7 +29,7 @@ A plugin can also become orange without a new version:
 - One of the packages that it uses has a serious security problem.
 - It is deprecated on npm, or its GitHub repository is archived.
 - "Private vulnerability reporting" is not enabled in its GitHub repository.
-- We added a new check. Then we test all plugins in the program again.
+- We added a new check. Then we test all plugins in the program again. The [program updates](https://github.com/homebridge/plugins/wiki/Certified-Program-Updates) list all new checks, and what you have to do.
 
 Did you change your mind? Then close your request. Your plugin leaves the program. To come back later, open the same request again.
 
