@@ -71,11 +71,6 @@ export default antfu(
     // anchors) do not apply to them.
     files: ['**/*.md', '**/*.md/**'],
     rules: {
-      // The docs deliberately head their method-level sections with h3/h4
-      // under an h1 page title (and one long page uses several h1s) — the
-      // visual hierarchy comes from the theme.
-      'markdown/heading-increment': 'off',
-      'markdown/no-multiple-h1': 'off',
       'markdown/no-missing-link-fragments': 'off',
       'markdown/require-alt-text': 'off',
       'new-cap': 'off',

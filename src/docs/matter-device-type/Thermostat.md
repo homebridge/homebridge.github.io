@@ -2,7 +2,7 @@ A heating and/or cooling thermostat.
 
 **All temperatures are in hundredths of a degree Celsius.** `2000` is 20.00°C.
 
-#### Declare only the setpoints the device really has
+### Declare only the setpoints the device really has
 
 Homebridge works out which thermostat features to advertise from the setpoints you declare, so this is the most important decision on this device type:
 
@@ -27,7 +27,7 @@ minCoolSetpointLimit - minHeatSetpointLimit >= minSetpointDeadBand × 10
 
 The accessory is created either way, and then **every** setpoint change fails with `Thermostat setpoints could not be reconciled within the configured limits` while changing the system mode still works. The spec's absolute maxima are 30.00°C heating and 32.00°C cooling — a gap of exactly 2.0°C — so a thermostat using the full range cannot have a deadband above `20`. Homebridge warns about an impossible combination at startup.
 
-#### Customising features
+### Customising features
 
 _Requires Homebridge v2.4.0 or later._
 
@@ -46,13 +46,13 @@ Without AutoMode, `systemMode` must not start on Auto (`1`), `minSetpointDeadBan
 
 The full guide, covering every customisable device type: [Customising Features](https://github.com/homebridge-plugins/homebridge-matter/wiki/Customising-Features) in the homebridge-matter wiki.
 
-#### Reporting the temperature
+### Reporting the temperature
 
 Report the temperature through `externalMeasuredIndoorTemperature`. matter.js copies it, plus any `localTemperatureCalibration`, into `localTemperature`, which is what controllers read. Controllers cannot write `localTemperature`.
 
 On Homebridge v2.4.0 and earlier, that copy is only set up at the moment the bridge comes online. A thermostat registered after that never gets a reading, and Home shows 0°. This affects the main bridge, which goes online before plugins register, and any plugin slow to start on a child bridge. If you need to support those versions, set `localTemperature` to the same value yourself, both when registering and in every update. From v2.5.0 Homebridge sets up the copy for a late thermostat too, along with `externallyMeasuredOccupancy`.
 
-#### Handlers
+### Handlers
 
 Commands arrive as `thermostat.systemModeChange`, `thermostat.occupiedHeatingSetpointChange` and `thermostat.occupiedCoolingSetpointChange`. Each request carries both the new value and the old one.
 

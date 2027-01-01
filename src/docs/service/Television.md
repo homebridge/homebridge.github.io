@@ -1,9 +1,9 @@
-### Related Services
+## Related Services
 
 - [Input Source](#/service/InputSource)
 - [Television Speaker](#/service/TelevisionSpeaker)
 
-### Example
+## Example
 
 HomeKit only allows one television per bridge, so Television service types should be published as [external accessories](/#/api/hap-platform-methods#apipublishexternalaccessories).
 

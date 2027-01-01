@@ -17,7 +17,7 @@ Two handlers are called: `fanControl.percentSettingChange` and `fanControl.fanMo
 
 Declare `fanModeSequence` to describe which modes the fan actually offers, so a controller does not present a low/medium/high picker for a fan with a single speed.
 
-#### Auto mode
+### Auto mode
 
 _Requires Homebridge v2.5.0 or later._
 

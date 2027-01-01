@@ -1,8 +1,6 @@
-// Notes and warnings. Our own pages use .note. The texts in src/docs write
-// .callout-block and .alert in their html, so those names work too.
+// Notes and warnings. The texts in src/docs also use .alert in their html.
 
 .note,
-.callout-block,
 .alert {
   --note: var(--info);
   --note-bg: var(--info-bg);
@@ -16,14 +14,9 @@
   > :last-child {
     margin-bottom: 0;
   }
-
-  .anchor-link {
-    display: none;
-  }
 }
 
-.note-title,
-.page .callout-block h4 {
+.note-title {
   margin: 0 0 0.375rem;
   color: var(--note);
   font-family: var(--font-heading);
@@ -35,8 +28,7 @@
   }
 }
 
-.note-warning,
-.callout-block-warning {
+.note-warning {
   --note: var(--warning);
   --note-bg: var(--warning-bg);
 }

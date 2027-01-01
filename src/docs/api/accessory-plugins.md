@@ -4,7 +4,7 @@
 
 Accessory plugins are HAP-only. There is no accessory-style path for Matter — a plugin exposing [Matter accessories](api/matter) always registers them through a platform.
 
-### API.registerAccessory
+## API.registerAccessory
 
 > API.registerAccessory(accessoryName: string, constructor: AccessoryPluginConstructor): void
 

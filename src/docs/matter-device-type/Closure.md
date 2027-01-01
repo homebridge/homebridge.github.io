@@ -2,7 +2,7 @@ A garage door, gate or similar closure. Before Matter defined this type, the usu
 
 ⚠️ **Apple Home does not support this device type yet**, so an accessory using it does not appear there. Use it when building for Google Home or Alexa, or to be ready for when Apple adds it.
 
-#### Declare the closure state
+### Declare the closure state
 
 The accessory will not register without its closure state. This is the minimum:
 
@@ -31,7 +31,7 @@ The values are on `api.matter.types.ClosureControl.CurrentPosition` and `TargetP
 
 `mainState` is what the closure is doing: `0` stopped, `1` moving, `2` waiting for motion, `3` error, and so on, on `api.matter.types.ClosureControl.MainState`.
 
-#### Handlers
+### Handlers
 
 Commands arrive as `closureControl.moveTo`, with the target in `position`, plus `latch` and `speed` where the closure supports them, and `closureControl.stop`.
 

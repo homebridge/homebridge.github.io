@@ -53,14 +53,14 @@ homebridge-example-plugin/
 
 You may customise the location of the `homebridge-ui` by setting the `customUiPath` property in the `config.schema.json`. For example: `"customUiPath": "./dist/homebridge-ui"`.
 
-# User Interface API
+## User Interface API
 
 A plugin's custom user interface is displayed inside an iframe in the settings modal, in place of the schema-generated form.
 
 The user interface API is provided to the plugin's custom UI via the `window.homebridge` object. This is injected into the plugin's custom UI during render.
 
 <p align="center">
-<img width="700" src="https://user-images.githubusercontent.com/3979615/97826339-73d83500-1d15-11eb-8a14-a2a8e4895959.png">
+<img width="700" src="https://user-images.githubusercontent.com/3979615/97826339-73d83500-1d15-11eb-8a14-a2a8e4895959.png" alt="Sketch of the Homebridge UI: the settings window of a plugin, with the index.html of its custom UI between the title and the buttons Delete, Cancel and Save">
 </p>
 
 Note:
@@ -214,7 +214,7 @@ this.onRequest('/hello', async (payload) => {
 Toast notifications are the pop-up notifications displayed in the bottom right corner. A plugin's custom UI can generate custom notifications with custom content.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3979615/97829910-7e97c780-1d1f-11eb-95ff-7d85d883b44c.png">
+<img src="https://user-images.githubusercontent.com/3979615/97829910-7e97c780-1d1f-11eb-95ff-7d85d883b44c.png" alt='Green notification with the title "Plugin Config Saved" and the text "Restart Homebridge to apply the changes."'>
 </p>
 
 ### `homebridge.toast.success`

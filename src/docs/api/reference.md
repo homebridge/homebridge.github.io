@@ -1,30 +1,23 @@
 # API Reference
 
-<div class="callout-block callout-block-warning">
-  <div class="content">
-    <h4 class="callout-title">
-      <span class="callout-icon-holder mr-1">
-        <i class="fas fa-info-circle"></i>
-      </span>
-      Note
-    </h4>
-    This is a summary of the most commonly used API methods you will need when creating plugins. It is by no means comprehensive.
-  </div>
+<div class="note note-warning">
+  <p class="note-title"><i class="fas fa-circle-info"></i> Note</p>
+  This is a summary of the most commonly used API methods you will need when creating plugins. It is by no means comprehensive.
 </div>
 
-### API.version
+## API.version
 
 > API.version: number
 
 **Deprecated.** This number has been `2.7` since Homebridge v1.3.0 (February 2021). It has not changed as the API grew, so it cannot tell you what the API supports. Use [versionGreaterOrEqual](api/reference#apiversiongreaterorequal) or [serverVersion](api/reference#apiserverversion) instead. The value is kept for plugins that still read it.
 
-### API.serverVersion
+## API.serverVersion
 
 > API.serverVersion: string
 
 Returns the version of Homebridge itself — the `homebridge` package version, such as `2.0.0`.
 
-### API.versionGreaterOrEqual
+## API.versionGreaterOrEqual
 
 > API.versionGreaterOrEqual(version: string): boolean
 
@@ -40,7 +33,7 @@ The version must be a full semantic version, such as `'2.5.0'`, `'v2.5.0'` or `'
 
 To test for one feature, pass the Homebridge version it arrived in, or check that the method or property itself exists.
 
-### API.on
+## API.on
 
 > API.on(event: "didFinishLaunching", listener: () => void): API
 
@@ -52,7 +45,7 @@ This event is fired when homebridge gets shutdown. This could be a regular shutd
 
 This is not so for Matter. The Matter servers are stopped, and the Matter accessory cache is saved, **after** this event. Matter accessories are still published while your listener runs.
 
-### API.user.storagePath
+## API.user.storagePath
 
 > User.storagePath(): string
 
@@ -66,7 +59,7 @@ class ExamplePlatformPlugin {
 }
 ```
 
-### API.user.configPath
+## API.user.configPath
 
 > User.configPath(): string
 
@@ -80,25 +73,25 @@ class ExamplePlatformPlugin {
 }
 ```
 
-### API.hap
+## API.hap
 
 > API.hap: HAP
 
 The full [HAP-NodeJS](https://github.com/homebridge/HAP-NodeJS) library — service and characteristic types, UUID generation, categories and more. Always use it through the `api` object rather than importing `hap-nodejs` yourself. See [HAP (Apple Home)](api/hap).
 
-### API.matter
+## API.matter
 
 > API.matter: MatterAPI | undefined
 
 The Matter API, present only when Matter is enabled on the bridge the plugin runs on. See [Matter](api/matter).
 
-### API.isMatterAvailable
+## API.isMatterAvailable
 
 > API.isMatterAvailable(): boolean
 
 Returns `true` when the running Homebridge version supports Matter at all (Homebridge 2.0 or later). This says nothing about whether the user has turned Matter on — that is [API.isMatterEnabled](api/matter#apiismatterenabled).
 
-### API.registerPlatform
+## API.registerPlatform
 
 > API.registerPlatform(platformName: string, constructor: PlatformPluginConstructor): void
 
@@ -118,7 +111,7 @@ class ExamplePlatformPlugin {
 
 This is how every platform plugin is registered, whether it exposes accessories over HAP, over Matter, or both. See [Platform Plugins](api/platform-plugins) for the platform lifecycle.
 
-### API.registerAccessory
+## API.registerAccessory
 
 > API.registerAccessory(accessoryName: string, constructor: AccessoryPluginConstructor): void
 
