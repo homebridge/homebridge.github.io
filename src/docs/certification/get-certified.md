@@ -28,6 +28,7 @@ A plugin can also become orange without a new version:
 - It had no new version for a year.
 - One of the packages that it uses has a serious security problem.
 - It is deprecated on npm, or its GitHub repository is archived.
+- "Private vulnerability reporting" is not enabled in its GitHub repository.
 - We added a new check. Then we test all plugins in the program again.
 
 Did you change your mind? Then close your request. Your plugin leaves the program. To come back later, open the same request again.
