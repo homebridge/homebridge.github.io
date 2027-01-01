@@ -95,7 +95,7 @@ export class DocsComponent implements OnInit, OnDestroy {
     const ids = new Set<string>()
     for (const heading of Array.from(headings)) {
       // The first heading with a name keeps the plain address, a second one gets a number
-      const name = headingId(heading)
+      const name = headingId(heading.textContent ?? '')
       let id = name
       for (let i = 2; ids.has(id); i += 1) {
         id = `${name}-${i}`

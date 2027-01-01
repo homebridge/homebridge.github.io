@@ -46,11 +46,20 @@
       [attr.aria-label]="themeLabel()"
       (click)="themeService.toggle()"
     >
-      <i
-        class="fas"
-        [class.fa-moon]="themeService.theme() === 'light'"
-        [class.fa-sun]="themeService.theme() === 'dark'"
-      ></i>
+      @if (themeService.theme() === 'dark') {
+        <!-- The sun of Font Awesome looks like a settings button next to a menu with one -->
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+          <path
+            d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      } @else {
+        <i class="fas fa-moon"></i>
+      }
     </button>
   </div>
 </header>

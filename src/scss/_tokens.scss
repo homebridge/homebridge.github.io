@@ -24,7 +24,7 @@
   --radius: 0.5rem;
 }
 
-[data-bs-theme='light'] {
+@mixin light {
   color-scheme: light;
 
   --bg: #fff;
@@ -42,12 +42,8 @@
 
   --info: #1d5fb8;
   --info-bg: #eef4fc;
-  --success: #1a6b3c;
-  --success-bg: #ecf7f0;
   --warning: #855400;
   --warning-bg: #fdf5e4;
-  --danger: #b3261e;
-  --danger-bg: #fdefee;
 
   --code-comment: #6b6480;
   --code-keyword: #7a28d1;
@@ -56,6 +52,10 @@
   --code-number: #a8480a;
   --code-class: #8a5300;
   --code-property: #a3195b;
+}
+
+[data-bs-theme='light'] {
+  @include light;
 }
 
 [data-bs-theme='dark'] {
@@ -76,12 +76,8 @@
 
   --info: #8ab8ff;
   --info-bg: #19233a;
-  --success: #8fd6a3;
-  --success-bg: #172a22;
   --warning: #f0cd7c;
   --warning-bg: #2d2519;
-  --danger: #ff9d95;
-  --danger-bg: #331c22;
 
   --code-comment: #9a91b0;
   --code-keyword: #cf9fff;
@@ -90,6 +86,13 @@
   --code-number: #f2b279;
   --code-class: #f0cd7c;
   --code-property: #ff9ec4;
+}
+
+// Paper is always light: a printer leaves the dark background out
+@media print {
+  [data-bs-theme] {
+    @include light;
+  }
 }
 
 // Hand the colours to Bootstrap's reboot

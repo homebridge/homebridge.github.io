@@ -51,6 +51,11 @@ bootstrapApplication(AppComponent, {
               : ''
             return `<a href="${target}"${titleAttr}>${text}</a>`
           }
+          // A wide table scrolls by itself. With this, also with the keyboard
+          const renderTable = renderer.table
+          renderer.table = function (token: Tokens.Table) {
+            return renderTable.call(this, token).replace('<table>', '<table tabindex="0">')
+          }
           return { renderer }
         },
       },

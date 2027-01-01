@@ -57,15 +57,22 @@ export class PageTocComponent {
   }
 
   private readHeadings(content: HTMLElement): void {
-    const page = this.router.url.replace(/(?:#|%23).*/, '')
+    const [page, part] = this.router.url.replace(/%23/g, '#').split('#')
     const headings = Array.from(content.querySelectorAll<HTMLElement>('h2, h3'))
     const hasTopLevel = headings.some(heading => heading.tagName === 'H2')
 
     this.items.set(headings.map((heading) => {
-      heading.id ||= headingId(heading)
+      const label = (heading.textContent ?? '').trim()
+      if (!heading.id) {
+        // A page that is made from the data. It comes after the router looked for the part in the address
+        heading.id = headingId(label)
+        if (heading.id === part) {
+          heading.scrollIntoView()
+        }
+      }
       return {
         heading,
-        label: (heading.textContent ?? '').trim(),
+        label,
         href: `#${page}#${heading.id}`,
         nested: hasTopLevel && heading.tagName === 'H3',
       }

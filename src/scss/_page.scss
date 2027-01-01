@@ -3,6 +3,8 @@
 
 .page {
   font-size: 1.0625rem;
+  // The names of the methods are longer than a phone is wide
+  overflow-wrap: break-word;
 
   markdown {
     display: block;
@@ -66,7 +68,8 @@
   // A link inside a sentence is not only a colour
   p a,
   li a,
-  td a {
+  td a,
+  .alert a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -74,10 +77,6 @@
     &:hover {
       text-decoration-thickness: 2px;
     }
-  }
-
-  a {
-    overflow-wrap: break-word;
   }
 
   hr {

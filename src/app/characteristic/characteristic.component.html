@@ -9,7 +9,7 @@
 
     <section>
       <h2>Properties</h2>
-      <table>
+      <table tabindex="0">
         <tbody>
           <tr>
             <th scope="row">Name</th>
@@ -62,7 +62,7 @@
     @if (characteristic.constValues.length) {
       <section>
         <h2>Constants</h2>
-        <table>
+        <table tabindex="0">
           <tbody>
             @for (prop of characteristic.constValues; track prop) {
               <tr>
