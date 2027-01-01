@@ -94,6 +94,12 @@
     }
   }
 
+  // A picture of a screen. Most are white, so they need an edge on a white page
+  [align='center'] > img {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
   blockquote {
     margin: 1.5rem 0;
     padding: 0.25rem 0 0.25rem 1.25rem;
