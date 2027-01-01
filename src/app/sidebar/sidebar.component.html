@@ -9,6 +9,18 @@
 }
 
 <nav id="site-menu" aria-label="Pages" [class.open]="sidebarService.open()">
+  <ul class="sites" aria-label="Homebridge sites">
+    @for (site of sites; track site.href) {
+      <li>
+        @if (site.label === 'Docs') {
+          <a class="active" routerLink="/" (click)="sidebarService.close()">{{ site.label }}</a>
+        } @else {
+          <a [href]="site.href">{{ site.label }}</a>
+        }
+      </li>
+    }
+  </ul>
+
   @for (section of sections(); track section.title; let i = $index) {
     <button
       type="button"

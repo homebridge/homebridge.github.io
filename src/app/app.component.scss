@@ -56,6 +56,32 @@
   font-weight: 400;
 }
 
+// On a small screen these links are in the menu
+.site-links {
+  display: none;
+
+  a {
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius);
+    color: var(--night-muted);
+    font-weight: 600;
+
+    &:hover {
+      background: rgb(255 255 255 / 10%);
+      color: var(--night-text);
+      text-decoration: none;
+    }
+
+    &[aria-current] {
+      background: rgb(255 255 255 / 14%);
+      color: var(--night-text);
+    }
+  }
+}
+
 .icon-button {
   display: inline-grid;
   place-items: center;
@@ -167,6 +193,7 @@ main {
   .search {
     width: min(26rem, 40vw);
     margin-right: 0.5rem;
+    margin-left: 0.75rem;
   }
 
   .search-button {
@@ -185,6 +212,22 @@ main {
 
   .bar {
     padding: 0 1.25rem;
+  }
+
+  .brand {
+    margin-right: 1.5rem;
+  }
+
+  .site-links {
+    display: flex;
+    gap: 0.25rem;
+    margin-right: auto;
+  }
+
+  .search {
+    flex: 0 1 26rem;
+    min-width: 12rem;
+    margin-left: 1rem;
   }
 
   .layout {

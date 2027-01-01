@@ -19,6 +19,16 @@
       <span>Homebridge <span class="brand-light">API</span></span>
     </a>
 
+    <nav class="site-links" aria-label="Homebridge sites">
+      @for (site of sites; track site.href) {
+        @if (site.label === 'Docs') {
+          <a routerLink="/" aria-current="true">{{ site.label }}</a>
+        } @else {
+          <a [href]="site.href">{{ site.label }}</a>
+        }
+      }
+    </nav>
+
     <app-search class="search" [class.search-open]="searchOpen()" (done)="searchOpen.set(false)" />
 
     <nav class="links" aria-label="Community">
@@ -75,11 +85,9 @@
 
       <footer class="site-footer">
         <ul>
-          <li><a href="https://homebridge.io">Homebridge</a></li>
-          <li><a href="https://github.com/homebridge/homebridge/wiki">Wiki</a></li>
-          @for (link of communityLinks; track link.href) {
+          @for (link of footerLinks; track link.href) {
             <li>
-              <a [href]="link.href"><i [class]="`fab ${link.icon}`"></i> {{ link.label }}</a>
+              <a [href]="link.href">{{ link.label }}</a>
             </li>
           }
         </ul>

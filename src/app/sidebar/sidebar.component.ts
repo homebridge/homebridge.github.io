@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter, map } from 'rxjs/operators'
 
 import { HapService } from '../hap.service'
+import { SITES } from '../links'
 import { MatterService } from '../matter.service'
 import { SidebarService } from '../sidebar.service'
 import { MENU, MenuSection } from './sidebar-menu'
@@ -24,6 +25,8 @@ export class SidebarComponent {
   sidebarService = inject(SidebarService)
   router = inject(Router)
   private element = inject<ElementRef<HTMLElement>>(ElementRef)
+
+  public readonly sites = SITES
 
   // The current url as a signal, so the open section below follows every
   // navigation - a plain read of router.url would go stale under

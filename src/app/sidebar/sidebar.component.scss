@@ -84,6 +84,20 @@ a {
   }
 }
 
+// The links to the other sites. On a wide screen they are in the top bar
+.sites {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 0;
+
+  a {
+    font-weight: 600;
+  }
+}
+
 @media (max-width: 991.98px) {
   nav {
     position: fixed;
@@ -117,6 +131,10 @@ a {
 }
 
 @media (min-width: 992px) {
+  .sites {
+    display: none;
+  }
+
   nav {
     position: sticky;
     top: var(--header-height);

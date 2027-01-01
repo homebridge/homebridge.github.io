@@ -7,6 +7,7 @@ import {
 } from '@angular/router'
 
 import { HapService } from './hap.service'
+import { SITES } from './links'
 import { MatterService } from './matter.service'
 import { PageTocComponent } from './page-toc/page-toc.component'
 import { SearchComponent } from './search/search.component'
@@ -36,10 +37,16 @@ export class AppComponent {
   sidebarService = inject(SidebarService)
   themeService = inject(ThemeService)
 
+  public readonly sites = SITES
   public readonly communityLinks = [
     { label: 'GitHub', icon: 'fa-github', href: 'https://github.com/homebridge' },
     { label: 'Discord', icon: 'fa-discord', href: 'https://discord.gg/kqNCe2D' },
     { label: 'Reddit', icon: 'fa-reddit', href: 'https://www.reddit.com/r/homebridge/' },
+  ]
+
+  public readonly footerLinks = [
+    ...SITES,
+    ...this.communityLinks,
   ]
 
   /** Only for a small screen. On a wide one the search box is always there. */
