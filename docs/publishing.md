@@ -69,4 +69,4 @@ Several options can be offered at once:
 
 The `type` picks the icon shown: `github` for GitHub Sponsors, `paypal`, `patreon`, and `kofi` or `ko-fi` for Ko-fi. Anything else gets a generic link icon.
 
-The button only appears for plugins that are published to npm and [certified](#certified-by-homebridge), or were verified before. Homebridge UI versions before v5.31.1 only show it for verified plugins.
+The button only appears for plugins that are published to npm and [certified](#certified-by-homebridge), or were verified before.
